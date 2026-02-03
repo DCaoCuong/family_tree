@@ -1,0 +1,76 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  # Step 1: Detect which apps changed
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      api: ${{ steps.filter.outputs.api }}
+      web: ${{ steps.filter.outputs.web }}
+      mobile: ${{ steps.filter.outputs.mobile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            api:
+              - 'apps/api/**'
+              - 'packages/database/**'
+              - 'packages/shared/**'
+            web:
+              - 'apps/web/**'
+              - 'packages/shared/**'
+              - 'packages/ui/**'
+            mobile:
+              - 'apps/mobile/**'
+              - 'packages/shared/**'
+
+  # Step 2: Deploy API (if changed)
+  deploy-api:
+    needs: changes
+    if: ${{ needs.changes.outputs.api == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to DigitalOcean
+        uses: digitalocean/app_action@v2
+        with:
+          app_name: family-tree-api
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+
+  # Step 3: Deploy Web (if changed)
+  deploy-web:
+    needs: changes
+    if: ${{ needs.changes.outputs.web == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to DigitalOcean
+        uses: digitalocean/app_action@v2
+        with:
+          app_name: family-tree-web
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+
+  # Step 4: Build Mobile (if changed)
+  build-mobile:
+    needs: changes
+    if: ${{ needs.changes.outputs.mobile == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Expo
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install dependencies
+        run: |
+          npm install -g pnpm
+          pnpm install
+      - name: Build with EAS
+        run: cd apps/mobile && eas build --platform all --non-interactive
