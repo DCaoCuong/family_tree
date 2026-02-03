@@ -10,8 +10,7 @@
         "skipLibCheck": true,
         "strict": true,
         "noEmit": true,
-        "outDir": "./dist",
-        "rootDir": "./src"
+        "outDir": "./dist"
     },
     "include": [
         "src/**/*",

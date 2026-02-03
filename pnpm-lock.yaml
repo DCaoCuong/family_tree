@@ -240,6 +240,9 @@ importers:
       '@repo/config':
         specifier: workspace:*
         version: link:../config
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.19.8
       drizzle-kit:
         specifier: ^0.30.0
         version: 0.30.6
