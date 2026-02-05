@@ -11,7 +11,7 @@ import {
     NotFoundException,
 } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
-import { DatabaseService } from '../database/database.service';
+import { DatabaseService } from '../../database/database.service';
 import { tenants, tenantUsers } from '@repo/database/schema';
 
 @Injectable()
@@ -53,7 +53,7 @@ export class TenantGuard implements CanActivate {
                 .limit(1);
 
             const membership = membershipResult.find(
-                (m) => m.userId === user.sub
+                (m: typeof membershipResult[number]) => m.userId === user.sub
             );
 
             if (!membership) {

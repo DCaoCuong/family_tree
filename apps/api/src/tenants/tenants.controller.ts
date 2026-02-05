@@ -29,7 +29,7 @@ export class TenantsController {
      */
     @UseGuards(JwtAuthGuard)
     @Post()
-    async create(@Body() dto: CreateTenantDto, @Request() req) {
+    async create(@Body() dto: CreateTenantDto, @Request() req: { user: { sub: string } }) {
         return this.tenantsService.create(dto, req.user.sub);
     }
 
@@ -39,7 +39,7 @@ export class TenantsController {
      */
     @UseGuards(JwtAuthGuard)
     @Get('my')
-    async getMyTenants(@Request() req) {
+    async getMyTenants(@Request() req: { user: { sub: string } }) {
         return this.tenantsService.findByUserId(req.user.sub);
     }
 
@@ -61,7 +61,7 @@ export class TenantsController {
     @Roles('ADMIN')
     @Patch(':tenantSlug')
     async update(
-        @CurrentTenant() tenant,
+        @CurrentTenant() tenant: { id: string },
         @Body() dto: Partial<CreateTenantDto>
     ) {
         return this.tenantsService.update(tenant.id, dto);
@@ -73,7 +73,7 @@ export class TenantsController {
      */
     @UseGuards(JwtAuthGuard, TenantGuard)
     @Get(':tenantSlug/members')
-    async getMembers(@CurrentTenant() tenant) {
+    async getMembers(@CurrentTenant() tenant: { id: string }) {
         return this.tenantsService.getMembers(tenant.id);
     }
 }

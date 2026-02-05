@@ -29,7 +29,7 @@ export class AuthController {
      */
     @UseGuards(LocalAuthGuard)
     @Post('login')
-    async login(@Body() dto: LoginDto, @Request() req) {
+    async login(@Body() dto: LoginDto, @Request() req: any) {
         return this.authService.login(dto);
     }
 
@@ -39,7 +39,7 @@ export class AuthController {
      */
     @UseGuards(JwtAuthGuard)
     @Get('me')
-    async getProfile(@Request() req) {
+    async getProfile(@Request() req: any) {
         return this.authService.getProfile(req.user.sub);
     }
 }

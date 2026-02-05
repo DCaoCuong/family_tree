@@ -20,7 +20,7 @@ export class AuthService {
     /**
      * Validate user credentials
      */
-    async validateUser(email: string, password: string) {
+    async validateUser(email: string, password: string): Promise<{ id: string; email: string; name: string } | null> {
         const user = await this.usersService.findByEmail(email);
 
         if (!user) {
@@ -34,7 +34,7 @@ export class AuthService {
         }
 
         const { passwordHash: _, ...result } = user;
-        return result;
+        return result as { id: string; email: string; name: string };
     }
 
     /**
