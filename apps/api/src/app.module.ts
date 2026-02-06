@@ -13,6 +13,7 @@ import { FamilyTreeModule } from './family-tree/family-tree.module';
 import { BranchesModule } from './branches/branches.module';
 import { TimelineModule } from './timeline/timeline.module';
 import { TraditionsModule } from './traditions/traditions.module';
+import { MediaModule } from './media/media.module';
 
 @Module({
     imports: [
@@ -33,6 +34,7 @@ import { TraditionsModule } from './traditions/traditions.module';
         BranchesModule,
         TimelineModule,
         TraditionsModule,
+        MediaModule,
     ],
 })
 export class AppModule { }
