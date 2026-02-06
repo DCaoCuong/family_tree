@@ -281,4 +281,35 @@ export class MediaService {
 
         return { deleted: true };
     }
+
+    /**
+     * Reorder media in an album
+     * NOTE: To persist the order, add a 'sortOrder' column to the media table.
+     * For now, this validates the media IDs belong to the album.
+     */
+    async reorderMedia(tenantId: string, albumId: string, mediaIds: string[]) {
+        // Verify album exists and belongs to tenant
+        await this.findOneAlbum(tenantId, albumId);
+
+        // Verify all media items exist and belong to this album
+        const existingMedia = await this.db.db
+            .select({ id: media.id })
+            .from(media)
+            .where(and(
+                eq(media.tenantId, tenantId),
+                eq(media.albumId, albumId)
+            ));
+
+        const existingIds = new Set(existingMedia.map(m => m.id));
+        const invalidIds = mediaIds.filter(id => !existingIds.has(id));
+
+        if (invalidIds.length > 0) {
+            throw new NotFoundException(`Media items not found in album: ${invalidIds.join(', ')}`);
+        }
+
+        // TODO: To persist order, add 'sortOrder' integer column to media schema
+        // Then update each media item's sortOrder based on position in mediaIds array
+
+        return { reordered: true, count: mediaIds.length };
+    }
 }

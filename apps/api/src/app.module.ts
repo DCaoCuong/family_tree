@@ -14,6 +14,7 @@ import { BranchesModule } from './branches/branches.module';
 import { TimelineModule } from './timeline/timeline.module';
 import { TraditionsModule } from './traditions/traditions.module';
 import { MediaModule } from './media/media.module';
+import { PostsModule } from './posts/posts.module';
 
 @Module({
     imports: [
@@ -35,6 +36,7 @@ import { MediaModule } from './media/media.module';
         TimelineModule,
         TraditionsModule,
         MediaModule,
+        PostsModule,
     ],
 })
 export class AppModule { }
