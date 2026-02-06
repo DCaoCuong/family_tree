@@ -4,9 +4,9 @@
  */
 
 import { Module } from '@nestjs/common';
-import { TimelineService } from './timeline.service';
-import { TimelineController } from './timeline.controller';
-import { DatabaseModule } from '../database/database.module';
+import { TimelineService } from '@/timeline/timeline.service';
+import { TimelineController } from '@/timeline/timeline.controller';
+import { DatabaseModule } from '@/database/database.module';
 
 @Module({
     imports: [DatabaseModule],

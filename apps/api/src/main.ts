@@ -23,7 +23,7 @@ async function bootstrap() {
         })
     );
 
-    const port = process.env.PORT || 4000;
+    const port = process.env.PORT || 4001;
     await app.listen(port);
 
     console.log(`🚀 API running on http://localhost:${port}/api`);

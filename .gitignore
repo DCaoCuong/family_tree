@@ -44,4 +44,4 @@ prisma/generated/
 *.ipa
 
 /docs
-/zalo-mini-app-skills
+.agent/

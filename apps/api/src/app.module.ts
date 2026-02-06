@@ -12,6 +12,7 @@ import { TenantsModule } from './tenants/tenants.module';
 import { FamilyTreeModule } from './family-tree/family-tree.module';
 import { BranchesModule } from './branches/branches.module';
 import { TimelineModule } from './timeline/timeline.module';
+import { TraditionsModule } from './traditions/traditions.module';
 
 @Module({
     imports: [
@@ -31,6 +32,7 @@ import { TimelineModule } from './timeline/timeline.module';
         FamilyTreeModule,
         BranchesModule,
         TimelineModule,
+        TraditionsModule,
     ],
 })
 export class AppModule { }
