@@ -15,7 +15,7 @@ import { TenantsModule } from './tenants/tenants.module';
         // Load environment variables
         ConfigModule.forRoot({
             isGlobal: true,
-            envFilePath: ['.env.local', '.env'],
+            envFilePath: ['.env'],
         }),
 
         // Core modules
