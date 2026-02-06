@@ -9,6 +9,7 @@ import { DatabaseModule } from './database/database.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { TenantsModule } from './tenants/tenants.module';
+import { FamilyTreeModule } from './family-tree/family-tree.module';
 
 @Module({
     imports: [
@@ -25,6 +26,8 @@ import { TenantsModule } from './tenants/tenants.module';
         AuthModule,
         UsersModule,
         TenantsModule,
+        FamilyTreeModule,
     ],
 })
 export class AppModule { }
+
