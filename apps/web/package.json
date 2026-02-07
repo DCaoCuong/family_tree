@@ -12,9 +12,23 @@
     "dependencies": {
         "@repo/shared": "workspace:*",
         "@repo/ui": "workspace:*",
+        "@tanstack/react-query": "^5.62.0",
+        "@hookform/resolvers": "^3.9.0",
+        "@radix-ui/react-dialog": "^1.1.2",
+        "@radix-ui/react-dropdown-menu": "^2.1.2",
+        "@radix-ui/react-navigation-menu": "^1.2.1",
+        "@radix-ui/react-toast": "^1.2.2",
+        "clsx": "^2.1.0",
+        "d3": "^7.9.0",
+        "date-fns": "^3.6.0",
+        "lucide-react": "^0.469.0",
         "next": "^15.1.0",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
+        "react-hook-form": "^7.54.0",
+        "reactflow": "^11.11.4",
+        "tailwind-merge": "^2.6.0",
+        "zod": "^3.24.0",
         "zustand": "^5.0.0"
     },
     "devDependencies": {
