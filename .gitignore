@@ -45,3 +45,4 @@ prisma/generated/
 
 /docs
 .agent/
+.agents/
