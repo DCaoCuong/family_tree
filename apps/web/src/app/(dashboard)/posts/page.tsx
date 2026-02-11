@@ -5,6 +5,16 @@
 
 'use client';
 
+import type { Metadata } from 'next';
+import { generateListPageMetadata } from '@/lib/seo';
+
+// SEO Metadata
+export const metadata: Metadata = generateListPageMetadata(
+    'Bài viết',
+    'Chia sẻ câu chuyện và kỷ niệm gia đình',
+    '/posts'
+);
+
 import { useState } from 'react';
 import { Plus, Search, Filter } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -94,8 +104,8 @@ export default function PostsPage() {
                             <button
                                 onClick={() => setShowPublished(undefined)}
                                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${showPublished === undefined
-                                        ? 'bg-blue-600 text-white'
-                                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                    ? 'bg-blue-600 text-white'
+                                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                                     }`}
                             >
                                 Tất cả
@@ -103,8 +113,8 @@ export default function PostsPage() {
                             <button
                                 onClick={() => setShowPublished(true)}
                                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${showPublished === true
-                                        ? 'bg-blue-600 text-white'
-                                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                    ? 'bg-blue-600 text-white'
+                                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                                     }`}
                             >
                                 Đã xuất bản
@@ -112,8 +122,8 @@ export default function PostsPage() {
                             <button
                                 onClick={() => setShowPublished(false)}
                                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${showPublished === false
-                                        ? 'bg-blue-600 text-white'
-                                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                    ? 'bg-blue-600 text-white'
+                                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                                     }`}
                             >
                                 Bản nháp

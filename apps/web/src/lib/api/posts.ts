@@ -98,10 +98,10 @@ export const postsApi = {
     },
 
     /**
-     * Get a single post by slug
+     * Get a single post by slug (with comments)
      */
-    getBySlug: async (slug: string): Promise<PostDto> => {
-        return apiClient<PostDto>(`/posts/by-slug/${slug}`);
+    getBySlug: async (slug: string): Promise<PostWithCommentsDto> => {
+        return apiClient<PostWithCommentsDto>(`/posts/by-slug/${slug}`);
     },
 
     /**

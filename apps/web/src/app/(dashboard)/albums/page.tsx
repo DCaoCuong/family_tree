@@ -3,6 +3,15 @@
  * Main page for displaying and managing albums
  */
 
+import type { Metadata } from 'next';
+import { generateListPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = generateListPageMetadata(
+    'Album ảnh',
+    'Quản lý và chia sẻ kỷ niệm gia đình',
+    '/albums'
+);
+
 'use client';
 
 import { useState } from 'react';

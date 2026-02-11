@@ -3,6 +3,15 @@
  * Main page for displaying and managing timeline events
  */
 
+import type { Metadata } from 'next';
+import { generateListPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = generateListPageMetadata(
+    'Dòng thời gian',
+    'Quản lý các sự kiện lịch sử gia đình',
+    '/timeline'
+);
+
 'use client';
 
 import { useState } from 'react';
@@ -187,8 +196,8 @@ export default function TimelinePage() {
                         <button
                             onClick={() => setShowLunarDate(!showLunarDate)}
                             className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${showLunarDate
-                                    ? 'bg-purple-100 text-purple-700 border-2 border-purple-300'
-                                    : 'bg-gray-100 text-gray-700 border-2 border-gray-300'
+                                ? 'bg-purple-100 text-purple-700 border-2 border-purple-300'
+                                : 'bg-gray-100 text-gray-700 border-2 border-gray-300'
                                 }`}
                         >
                             <Moon className="w-4 h-4" />

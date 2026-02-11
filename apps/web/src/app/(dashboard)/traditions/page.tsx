@@ -3,6 +3,15 @@
  * Main page for displaying and managing family traditions
  */
 
+import type { Metadata } from 'next';
+import { generateListPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = generateListPageMetadata(
+    'Truyền thống',
+    'Quản lý và bảo tồn truyền thống gia đình',
+    '/traditions'
+);
+
 'use client';
 
 import { useState } from 'react';
@@ -117,8 +126,8 @@ export default function TraditionsPage() {
                                 key={category.value}
                                 onClick={() => handleCategoryChange(category.value)}
                                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${selectedCategory === category.value
-                                        ? 'bg-blue-600 text-white'
-                                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                    ? 'bg-blue-600 text-white'
+                                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                                     }`}
                             >
                                 {category.label}

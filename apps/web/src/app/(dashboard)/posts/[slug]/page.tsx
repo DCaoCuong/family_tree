@@ -3,6 +3,31 @@
  * Display full post content with comments
  */
 
+import type { Metadata } from 'next';
+import { generateDetailPageMetadata, truncateForMeta } from '@/lib/seo';
+import { postsApi } from '@/lib/api/posts';
+
+// Generate dynamic metadata
+export async function generateMetadata({
+    params,
+}: {
+    params: { slug: string };
+}): Promise<Metadata> {
+    try {
+        const post = await postsApi.getBySlug(params.slug);
+        return generateDetailPageMetadata({
+            title: post.title,
+            description: truncateForMeta(post.excerpt || post.content),
+            path: `/posts/${params.slug}`,
+        });
+    } catch (error) {
+        return {
+            title: 'Bài viết | Gia Phả',
+            description: 'Chi tiết bài viết gia đình',
+        };
+    }
+}
+
 'use client';
 
 import { useState } from 'react';
