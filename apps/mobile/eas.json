@@ -1,16 +1,26 @@
 {
     "cli": {
-        "version": ">= 12.0.0"
+        "version": ">= 13.2.0"
     },
     "build": {
         "development": {
             "developmentClient": true,
-            "distribution": "internal"
+            "distribution": "internal",
+            "env": {
+                "API_URL": "http://localhost:3001"
+            }
         },
         "preview": {
-            "distribution": "internal"
+            "distribution": "internal",
+            "env": {
+                "API_URL": "https://staging-api.giapha.vn"
+            }
         },
-        "production": {}
+        "production": {
+            "env": {
+                "API_URL": "https://api.giapha.vn"
+            }
+        }
     },
     "submit": {
         "production": {}
