@@ -26,6 +26,18 @@ export interface PaginationMeta {
 // Auth Types
 // ============================================
 
+export interface User {
+    id: string;
+    email: string;
+    firstName?: string;
+    lastName?: string;
+    name: string;
+    role: Role;
+    tenantId?: string;
+    createdAt: string;
+    updatedAt: string;
+}
+
 export interface LoginDto {
     email: string;
     password: string;
@@ -34,7 +46,14 @@ export interface LoginDto {
 export interface RegisterDto {
     email: string;
     password: string;
+    firstName?: string;
+    lastName?: string;
     name: string;
+}
+
+export interface LoginResponse {
+    access_token: string;
+    user: User;
 }
 
 export interface AuthTokens {

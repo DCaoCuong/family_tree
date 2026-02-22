@@ -6,7 +6,12 @@
         "lib": [
             "ES2022"
         ],
+        "module": "ESNext",
         "moduleResolution": "bundler",
+        "types": [
+            "node"
+        ],
+        "verbatimModuleSyntax": false,
         "baseUrl": ".",
         "paths": {
             "@/*": [

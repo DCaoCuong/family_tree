@@ -1,0 +1,28 @@
+﻿.                                        | ΓÇëWARNΓÇë `node_modules` is present. Lockfile only installation will make it out-of-date
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 82, reused 0, downloaded 0, added 0
+Progress: resolved 192, reused 0, downloaded 0, added 0
+Progress: resolved 449, reused 0, downloaded 0, added 0
+Progress: resolved 633, reused 0, downloaded 0, added 0
+Progress: resolved 996, reused 0, downloaded 0, added 0
+Progress: resolved 1276, reused 0, downloaded 0, added 0
+Progress: resolved 1482, reused 0, downloaded 0, added 0
+ΓÇëWARNΓÇë 16 deprecated subdependencies found: @babel/plugin-proposal-class-properties@7.18.6, @babel/plugin-proposal-nullish-coalescing-operator@7.18.6, @babel/plugin-proposal-optional-chaining@7.21.0, @esbuild-kit/core-utils@3.3.2, @esbuild-kit/esm-loader@2.6.5, @xmldom/xmldom@0.7.13, are-we-there-yet@2.0.0, gauge@3.0.2, glob@10.4.5, glob@10.5.0, glob@7.2.3, inflight@1.0.6, npmlog@5.0.1, rimraf@2.6.3, rimraf@3.0.2, tar@6.2.1
+Progress: resolved 1519, reused 0, downloaded 0, added 0, done
+ΓÇëWARNΓÇë Issues with peer dependencies found
+apps/mobile
+Γö£ΓöÇΓö¼ react-native 0.76.9
+Γöé ΓööΓöÇΓöÇ Γ£ò unmet peer react@^18.2.0: found 19.2.4
+ΓööΓöÇΓö¼ expo-router 4.0.22
+  Γö£ΓöÇΓö¼ @radix-ui/react-slot 1.0.1
+  Γöé Γö£ΓöÇΓöÇ Γ£ò unmet peer react@"^16.8 || ^17.0 || ^18.0": found 19.2.4
+  Γöé ΓööΓöÇΓö¼ @radix-ui/react-compose-refs 1.0.0
+  Γöé   ΓööΓöÇΓöÇ Γ£ò unmet peer react@"^16.8 || ^17.0 || ^18.0": found 19.2.4
+  Γö£ΓöÇΓö¼ react-helmet-async 1.3.0
+  Γöé Γö£ΓöÇΓöÇ Γ£ò unmet peer react@"^16.6.0 || ^17.0.0 || ^18.0.0": found 19.2.4
+  Γöé ΓööΓöÇΓöÇ Γ£ò unmet peer react-dom@"^16.6.0 || ^17.0.0 || ^18.0.0": found 19.2.4
+  ΓööΓöÇΓö¼ react-native-helmet-async 2.0.4
+    ΓööΓöÇΓöÇ Γ£ò unmet peer react@"^16.6.0 || ^17.0.0 || ^18.0.0": found 19.2.4
+
+.                                        |  +82  -32 ++++++++---
+Done in 20.4s
