@@ -283,9 +283,38 @@ export function useCreateAlbum() {
     });
 }
 
+export function useUpdateAlbum() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: ({ id, data }: { id: string; data: Partial<AlbumDto> }) =>
+            albumsApi.update(id, data),
+        onSuccess: (_, { id }) => {
+            queryClient.invalidateQueries({ queryKey: ['albums'] });
+            queryClient.invalidateQueries({ queryKey: queryKeys.album(id) });
+        },
+    });
+}
+
+export function useDeleteAlbum() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (id: string) => albumsApi.remove(id),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['albums'] });
+        },
+    });
+}
+
 // ============================================
 // Media Hooks
 // ============================================
+
+export function useMedia(params?: { page?: number; limit?: number; mimeType?: string }) {
+    return useQuery({
+        queryKey: queryKeys.media(params),
+        queryFn: () => mediaApi.getAll(params),
+    });
+}
 
 export function useUploadMedia() {
     const queryClient = useQueryClient();
@@ -293,6 +322,18 @@ export function useUploadMedia() {
         mutationFn: (formData: FormData) => mediaApi.upload(formData),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['media'] });
+            queryClient.invalidateQueries({ queryKey: ['albums'] });
+        },
+    });
+}
+
+export function useDeleteMedia() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (id: string) => mediaApi.remove(id),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['media'] });
+            queryClient.invalidateQueries({ queryKey: ['albums'] });
         },
     });
 }
