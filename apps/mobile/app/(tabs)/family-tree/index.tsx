@@ -1,10 +1,58 @@
-import { View, Text, StyleSheet } from 'react-native';
+/**
+ * Family Tree main screen — `/family-tree/`.
+ *
+ * Fetches the tree data via React Query, renders the mobile-optimised
+ * FamilyTreeView, and supports navigating to member detail.
+ */
+import { useState, useCallback } from 'react';
+import { View, StyleSheet } from 'react-native';
+import { router } from 'expo-router';
+import type { FamilyMemberDto } from '@repo/shared/types';
+
+import { FamilyTreeView, MemberSearchSheet, LoadingSpinner } from '@/components/features/family-tree';
+import { useFamilyTree, useFamilyMembers } from '@/lib/hooks/useApi';
 
 export default function FamilyTreeScreen() {
+    const [searchVisible, setSearchVisible] = useState(false);
+
+    // Fetch tree hierarchy + flat member list (for search)
+    const { data: treeData, isLoading: treeLoading, error: treeError } = useFamilyTree();
+    const { data: membersData } = useFamilyMembers({ limit: 500 });
+
+    // ── Handlers ──
+    const handleMemberPress = useCallback((member: FamilyMemberDto) => {
+        router.push(`/(tabs)/family-tree/${member.id}`);
+    }, []);
+
+    const handleSearchSelect = useCallback((member: FamilyMemberDto) => {
+        setSearchVisible(false);
+        router.push(`/(tabs)/family-tree/${member.id}`);
+    }, []);
+
+    // ── Loading & error states ──
+    if (treeLoading) {
+        return <LoadingSpinner message="Đang tải cây gia phả…" />;
+    }
+
+    if (treeError) {
+        return <LoadingSpinner message="Không thể tải dữ liệu gia phả" />;
+    }
+
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>🌳 Gia Phả</Text>
-            <Text style={styles.subtitle}>Xem cây gia phả tại đây</Text>
+            <FamilyTreeView
+                treeData={treeData ?? []}
+                onMemberPress={handleMemberPress}
+            />
+
+            {/* Search overlay */}
+            {searchVisible && (
+                <MemberSearchSheet
+                    members={membersData?.data ?? []}
+                    onSelect={handleSearchSelect}
+                    onClose={() => setSearchVisible(false)}
+                />
+            )}
         </View>
     );
 }
@@ -12,19 +60,6 @@ export default function FamilyTreeScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 24,
-        backgroundColor: '#ffffff',
-    },
-    title: {
-        fontSize: 28,
-        fontWeight: 'bold',
-        marginBottom: 8,
-        color: '#1f2937',
-    },
-    subtitle: {
-        fontSize: 16,
-        color: '#6b7280',
+        backgroundColor: '#f8fafb',
     },
 });
