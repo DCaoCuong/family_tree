@@ -11,3 +11,10 @@ export { traditionsApi } from './traditions';
 export { mediaApi } from './media';
 export { albumsApi } from './albums';
 export { postsApi } from './posts';
+export { notificationApi } from './notification';
+export type {
+    DeviceRegistrationDto,
+    NotificationPreferences,
+    NotificationItem,
+    NotificationListResponse,
+} from './notification';

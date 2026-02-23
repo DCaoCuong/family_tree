@@ -47,6 +47,14 @@ export const useAuthStore = create<AuthStore>((set) => {
         logout: async () => {
             set({ isLoading: true, error: null });
             try {
+                // Unregister push notification token
+                try {
+                    const { useNotificationStore } = await import('@/stores/notification.store');
+                    await useNotificationStore.getState().teardown();
+                } catch (e) {
+                    console.warn('Failed to teardown notifications on logout:', e);
+                }
+
                 await authApi.logout();
             } catch (error) {
                 console.error('Logout failed:', error);
