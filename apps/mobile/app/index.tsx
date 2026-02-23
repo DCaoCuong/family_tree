@@ -1,10 +1,24 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { useEffect } from 'react';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import { router } from 'expo-router';
+import { useAuthStore } from '@/stores/auth.store';
 
-export default function Home() {
+export default function Index() {
+    const { isAuthenticated, isLoading } = useAuthStore();
+
+    useEffect(() => {
+        if (isLoading) return;
+
+        if (isAuthenticated) {
+            router.replace('/(tabs)/family-tree');
+        } else {
+            router.replace('/(auth)/login');
+        }
+    }, [isAuthenticated, isLoading]);
+
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>🏠 Gia Phả</Text>
-            <Text style={styles.subtitle}>Nền tảng Quản lý Gia phả Việt Nam</Text>
+            <ActivityIndicator size="large" color="#2563eb" />
         </View>
     );
 }
@@ -14,15 +28,6 @@ const styles = StyleSheet.create({
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        padding: 24,
-    },
-    title: {
-        fontSize: 32,
-        fontWeight: 'bold',
-        marginBottom: 8,
-    },
-    subtitle: {
-        fontSize: 18,
-        color: '#666',
+        backgroundColor: '#ffffff',
     },
 });
