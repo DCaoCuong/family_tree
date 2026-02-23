@@ -4,6 +4,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useEffect } from 'react';
 import { useAuthStore } from '@/stores/auth.store';
 import { useNotificationStore } from '@/stores/notification.store';
+import { useSyncStore } from '@/stores/sync.store';
 import { useNotificationObserver } from '@/lib/notifications/setup';
 
 const queryClient = new QueryClient({
@@ -38,6 +39,33 @@ function NotificationSetup() {
     return null;
 }
 
+/**
+ * Inner component that sets up synchronization once the user is
+ * authenticated.
+ */
+function SyncSetup() {
+    const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+    const startAutoSync = useSyncStore((state) => state.startAutoSync);
+    const stopAutoSync = useSyncStore((state) => state.stopAutoSync);
+    const loadLastSyncTimestamp = useSyncStore((state) => state.loadLastSyncTimestamp);
+    const refreshPendingCount = useSyncStore((state) => state.refreshPendingCount);
+
+    useEffect(() => {
+        if (isAuthenticated) {
+            // Load initial state
+            loadLastSyncTimestamp();
+            refreshPendingCount();
+
+            // Start periodic sync (every 5 minutes)
+            startAutoSync(5 * 60 * 1000);
+
+            return () => stopAutoSync();
+        }
+    }, [isAuthenticated, startAutoSync, stopAutoSync, loadLastSyncTimestamp, refreshPendingCount]);
+
+    return null;
+}
+
 export default function RootLayout() {
     const loadUser = useAuthStore((state) => state.loadUser);
 
@@ -49,6 +77,7 @@ export default function RootLayout() {
         <GestureHandlerRootView style={{ flex: 1 }}>
             <QueryClientProvider client={queryClient}>
                 <NotificationSetup />
+                <SyncSetup />
                 <Slot />
             </QueryClientProvider>
         </GestureHandlerRootView>

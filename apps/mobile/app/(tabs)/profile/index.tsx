@@ -83,6 +83,17 @@ export default function ProfileScreen() {
                 />
             </View>
 
+            {/* ---- Offline & Sync Section ---- */}
+            <View style={styles.section}>
+                <Text style={styles.sectionTitle}>Ngoại tuyến & Đồng bộ</Text>
+
+                <MenuRow
+                    icon="cloud-done"
+                    label="Trạng thái đồng bộ"
+                    onPress={() => router.push('/profile/sync')}
+                />
+            </View>
+
             {/* ---- Account Section ---- */}
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Tài khoản</Text>
