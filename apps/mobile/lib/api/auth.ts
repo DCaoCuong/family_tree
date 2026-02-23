@@ -30,10 +30,11 @@ export const authApi = {
     async logout() {
         await SecureStore.deleteItemAsync('auth_token');
         await SecureStore.deleteItemAsync('tenant_id');
+        await SecureStore.deleteItemAsync('tenant_slug');
     },
 
     async getProfile(): Promise<User> {
-        const response = await apiClient.get<User>('/auth/profile');
+        const response = await apiClient.get<User>('/auth/me');
         return response.data;
-    }
+    },
 };

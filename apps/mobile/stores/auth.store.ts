@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { User } from '@repo/shared/types';
 import { authApi } from '@/lib/api/auth';
 import { setOnUnauthorized } from '@/lib/api/client';
+import * as SecureStore from 'expo-secure-store';
 
 interface AuthStore {
     user: User | null;
@@ -35,7 +36,7 @@ export const useAuthStore = create<AuthStore>((set) => {
             } catch (error: any) {
                 set({
                     error: error.response?.data?.message || 'Đăng nhập thất bại',
-                    isAuthenticated: false
+                    isAuthenticated: false,
                 });
                 throw error;
             } finally {
@@ -58,6 +59,13 @@ export const useAuthStore = create<AuthStore>((set) => {
         loadUser: async () => {
             set({ isLoading: true, error: null });
             try {
+                // Check if we have a stored token before calling the API
+                const token = await SecureStore.getItemAsync('auth_token');
+                if (!token) {
+                    set({ user: null, isAuthenticated: false, isLoading: false });
+                    return;
+                }
+
                 const user = await authApi.getProfile();
                 set({ user, isAuthenticated: true });
             } catch (error) {
@@ -67,6 +75,6 @@ export const useAuthStore = create<AuthStore>((set) => {
             }
         },
 
-        clearError: () => set({ error: null })
+        clearError: () => set({ error: null }),
     };
 });

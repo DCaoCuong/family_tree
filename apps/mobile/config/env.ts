@@ -11,10 +11,10 @@ const getLocalApiUrl = () => {
         // For iOS Simulator or physical device (using ip from hostUri)
         if (Constants.expoConfig?.hostUri) {
             const ip = Constants.expoConfig.hostUri.split(':')[0];
-            return `http://${ip}:3001`;
+            return `http://${ip}:3000`;
         }
     }
-    return 'http://localhost:3001';
+    return 'http://localhost:3000';
 };
 
 export const API_URL = process.env.EXPO_PUBLIC_API_URL || process.env.API_URL || getLocalApiUrl();

@@ -4,19 +4,18 @@ import { API_URL } from '../../config/env';
 
 const apiClient = axios.create({
     baseURL: API_URL,
-    timeout: 10000,
+    timeout: 15000,
+    headers: {
+        'Content-Type': 'application/json',
+    },
 });
 
 // Request interceptor: Add auth token
 apiClient.interceptors.request.use(async (config) => {
     const token = await SecureStore.getItemAsync('auth_token');
-    const tenantId = await SecureStore.getItemAsync('tenant_id');
 
     if (token) {
         config.headers.Authorization = `Bearer ${token}`;
-    }
-    if (tenantId) {
-        config.headers['X-Tenant-Id'] = tenantId;
     }
 
     return config;
@@ -30,9 +29,9 @@ apiClient.interceptors.response.use(
             // Clear stored credentials
             await SecureStore.deleteItemAsync('auth_token');
             await SecureStore.deleteItemAsync('tenant_id');
+            await SecureStore.deleteItemAsync('tenant_slug');
 
-            // Trigger store logout via global event
-            // The auth store listens for this in the root layout
+            // Trigger store logout via callback
             if (onUnauthorized) {
                 onUnauthorized();
             }
@@ -46,6 +45,18 @@ let onUnauthorized: (() => void) | null = null;
 
 export function setOnUnauthorized(callback: () => void) {
     onUnauthorized = callback;
+}
+
+/**
+ * Get the current tenant slug from SecureStore.
+ * Used by domain API clients to build tenant-scoped URLs.
+ */
+export async function getTenantSlug(): Promise<string> {
+    const slug = await SecureStore.getItemAsync('tenant_slug');
+    if (!slug) {
+        throw new Error('No tenant selected. Please select a family first.');
+    }
+    return slug;
 }
 
 export default apiClient;
