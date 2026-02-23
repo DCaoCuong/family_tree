@@ -5,7 +5,8 @@
  * FamilyTreeView, and supports navigating to member detail.
  */
 import { useState, useCallback } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import type { FamilyMemberDto } from '@repo/shared/types';
 
@@ -53,6 +54,15 @@ export default function FamilyTreeScreen() {
                     onClose={() => setSearchVisible(false)}
                 />
             )}
+
+            {/* FAB: Add new member */}
+            <TouchableOpacity
+                style={styles.fab}
+                onPress={() => router.push('/(tabs)/family-tree/create')}
+                activeOpacity={0.85}
+            >
+                <Ionicons name="person-add" size={24} color="#fff" />
+            </TouchableOpacity>
         </View>
     );
 }
@@ -61,5 +71,21 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: '#f8fafb',
+    },
+    fab: {
+        position: 'absolute',
+        bottom: 24,
+        right: 20,
+        width: 56,
+        height: 56,
+        borderRadius: 28,
+        backgroundColor: '#1e6b3a',
+        alignItems: 'center',
+        justifyContent: 'center',
+        shadowColor: '#1e6b3a',
+        shadowOffset: { width: 0, height: 6 },
+        shadowOpacity: 0.35,
+        shadowRadius: 10,
+        elevation: 8,
     },
 });

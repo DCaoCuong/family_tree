@@ -16,9 +16,13 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import type { Gender } from '@repo/shared/types';
+import type { Gender, FamilyMemberDto } from '@repo/shared/types';
 
-import { useFamilyMember, useDeleteMember } from '@/lib/hooks/useApi';
+import {
+    useFamilyMember,
+    useDeleteMember,
+    useFamilyMembers,
+} from '@/lib/hooks/useApi';
 
 // ─── Palette ────────────────────────────────────────────────
 const COLORS = {
@@ -86,11 +90,46 @@ function InfoRow({
     );
 }
 
+// ─── Relationship link ──────────────────────────────────────
+function RelationLink({
+    label,
+    member,
+    icon,
+}: {
+    label: string;
+    member: FamilyMemberDto | undefined;
+    icon: string;
+}) {
+    if (!member) return null;
+
+    return (
+        <TouchableOpacity
+            style={styles.relationItem}
+            onPress={() => router.push(`/(tabs)/family-tree/${member.id}`)}
+            activeOpacity={0.7}
+        >
+            <View style={styles.relationLeft}>
+                <View style={styles.relationAvatar}>
+                    <Ionicons name={icon as any} size={16} color={COLORS.primary} />
+                </View>
+                <View>
+                    <Text style={styles.relationLabel}>{label}</Text>
+                    <Text style={styles.relationName}>{member.fullName}</Text>
+                </View>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={COLORS.textMuted} />
+        </TouchableOpacity>
+    );
+}
+
 // ─── Component ──────────────────────────────────────────────
 export default function MemberDetailScreen() {
     const { memberId } = useLocalSearchParams<{ memberId: string }>();
     const { data: member, isLoading, error } = useFamilyMember(memberId!);
+    const { data: membersData } = useFamilyMembers({ limit: 500 });
     const deleteMutation = useDeleteMember();
+
+    const allMembers = membersData?.data ?? [];
 
     const handleDelete = useCallback(() => {
         Alert.alert(
@@ -214,10 +253,55 @@ export default function MemberDetailScreen() {
                     </View>
                 )}
 
+                {/* ── Relationships ── */}
+                <View style={styles.card}>
+                    <Text style={styles.cardTitle}>Quan hệ gia đình</Text>
+
+                    <RelationLink
+                        label="Cha"
+                        member={member.fatherId ? allMembers.find((m) => m.id === member.fatherId) : undefined}
+                        icon="man-outline"
+                    />
+                    <RelationLink
+                        label="Mẹ"
+                        member={member.motherId ? allMembers.find((m) => m.id === member.motherId) : undefined}
+                        icon="woman-outline"
+                    />
+                    <RelationLink
+                        label="Vợ / Chồng"
+                        member={member.spouseId ? allMembers.find((m) => m.id === member.spouseId) : undefined}
+                        icon="heart-outline"
+                    />
+
+                    {/* Children */}
+                    {allMembers
+                        .filter((m) => m.fatherId === memberId || m.motherId === memberId)
+                        .map((child) => (
+                            <RelationLink
+                                key={child.id}
+                                label="Con"
+                                member={child}
+                                icon="people-outline"
+                            />
+                        ))}
+
+                    {!member.fatherId &&
+                        !member.motherId &&
+                        !member.spouseId &&
+                        !allMembers.some(
+                            (m) => m.fatherId === memberId || m.motherId === memberId,
+                        ) && (
+                            <Text style={styles.noRelation}>Chưa có thông tin quan hệ</Text>
+                        )}
+                </View>
+
                 {/* ── Action buttons ── */}
                 <View style={styles.actionsRow}>
                     <TouchableOpacity
                         style={[styles.actionBtn, styles.actionPrimary]}
+                        onPress={() =>
+                            router.push(`/(tabs)/family-tree/edit/${memberId}`)
+                        }
                         activeOpacity={0.85}
                     >
                         <Ionicons name="create-outline" size={18} color="#fff" />
@@ -233,6 +317,16 @@ export default function MemberDetailScreen() {
                         <Text style={styles.actionDangerText}>Xóa</Text>
                     </TouchableOpacity>
                 </View>
+
+                {/* ── Add child ── */}
+                <TouchableOpacity
+                    style={styles.addChildBtn}
+                    activeOpacity={0.8}
+                    onPress={() => router.push('/(tabs)/family-tree/create')}
+                >
+                    <Ionicons name="person-add-outline" size={18} color={COLORS.primary} />
+                    <Text style={styles.addChildText}>Thêm thành viên mới</Text>
+                </TouchableOpacity>
             </ScrollView>
         </View>
     );
@@ -421,5 +515,69 @@ const styles = StyleSheet.create({
         color: COLORS.error,
         fontWeight: '700',
         fontSize: 15,
+    },
+
+    // Relationship links
+    relationItem: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingVertical: 12,
+        borderBottomWidth: 0.5,
+        borderBottomColor: COLORS.border,
+    },
+    relationLeft: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+    },
+    relationAvatar: {
+        width: 36,
+        height: 36,
+        borderRadius: 12,
+        backgroundColor: COLORS.primaryBg,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    relationLabel: {
+        fontSize: 11,
+        color: COLORS.textMuted,
+        fontWeight: '500',
+        textTransform: 'uppercase',
+        letterSpacing: 0.5,
+    },
+    relationName: {
+        fontSize: 15,
+        color: COLORS.text,
+        fontWeight: '600',
+        marginTop: 1,
+    },
+    noRelation: {
+        fontSize: 14,
+        color: COLORS.textMuted,
+        textAlign: 'center',
+        paddingVertical: 12,
+        fontStyle: 'italic',
+    },
+
+    // Add child button
+    addChildBtn: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 8,
+        marginHorizontal: 16,
+        marginTop: 8,
+        paddingVertical: 14,
+        borderRadius: 14,
+        borderWidth: 1.5,
+        borderColor: COLORS.primary,
+        borderStyle: 'dashed',
+        backgroundColor: COLORS.primaryBg,
+    },
+    addChildText: {
+        color: COLORS.primary,
+        fontWeight: '600',
+        fontSize: 14,
     },
 });

@@ -16,6 +16,19 @@ export default function FamilyTreeLayout() {
                     animation: 'slide_from_bottom',
                 }}
             />
+            <Stack.Screen
+                name="create"
+                options={{
+                    presentation: 'modal',
+                    animation: 'slide_from_bottom',
+                }}
+            />
+            <Stack.Screen
+                name="edit/[memberId]"
+                options={{
+                    animation: 'slide_from_right',
+                }}
+            />
         </Stack>
     );
 }
