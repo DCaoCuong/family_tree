@@ -10,6 +10,7 @@ import {
     IsInt,
     Min,
     Max,
+    IsNumber,
 } from 'class-validator';
 import { EventType } from './create-timeline-event.dto';
 
@@ -37,6 +38,14 @@ export class UpdateTimelineEventDto {
     @IsOptional()
     @IsString()
     location?: string;
+
+    @IsOptional()
+    @IsNumber()
+    latitude?: number;
+
+    @IsOptional()
+    @IsNumber()
+    longitude?: number;
 
     @IsOptional()
     @IsInt()

@@ -10,6 +10,7 @@ import {
     IsInt,
     Min,
     Max,
+    IsNumber,
 } from 'class-validator';
 
 export enum EventType {
@@ -43,6 +44,14 @@ export class CreateTimelineEventDto {
     @IsOptional()
     @IsString()
     location?: string;
+
+    @IsOptional()
+    @IsNumber()
+    latitude?: number;
+
+    @IsOptional()
+    @IsNumber()
+    longitude?: number;
 
     @IsOptional()
     @IsInt()

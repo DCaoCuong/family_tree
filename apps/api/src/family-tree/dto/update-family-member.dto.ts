@@ -9,6 +9,7 @@ import {
     Min,
     IsEnum,
     IsDateString,
+    IsNumber,
 } from 'class-validator';
 import { Gender } from './create-family-member.dto';
 
@@ -57,6 +58,22 @@ export class UpdateFamilyMemberDto {
     @IsOptional()
     @IsString()
     currentPlace?: string;
+
+    @IsOptional()
+    @IsNumber()
+    birthLatitude?: number;
+
+    @IsOptional()
+    @IsNumber()
+    birthLongitude?: number;
+
+    @IsOptional()
+    @IsNumber()
+    currentLatitude?: number;
+
+    @IsOptional()
+    @IsNumber()
+    currentLongitude?: number;
 
     @IsOptional()
     @IsString()

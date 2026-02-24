@@ -2,7 +2,7 @@
  * Drizzle Schema - Timeline Events
  */
 
-import { pgTable, text, integer, timestamp, index } from 'drizzle-orm/pg-core';
+import { pgTable, text, integer, timestamp, index, real } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 import { eventTypeEnum } from './enums';
 import { tenants } from './tenant';
@@ -31,6 +31,8 @@ export const timelineEvents = pgTable(
         eventDateLunar: text('event_date_lunar'),
 
         location: text('location'),
+        latitude: real('latitude'),
+        longitude: real('longitude'),
         importance: integer('importance').default(1).notNull(), // 1-5
 
         createdAt: timestamp('created_at').defaultNow().notNull(),

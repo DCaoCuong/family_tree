@@ -24,6 +24,8 @@ const eventFormSchema = z.object({
     eventDate: z.string().min(1, 'Ngày sự kiện là bắt buộc'),
     eventDateLunar: z.string().max(100).optional().or(z.literal('')),
     location: z.string().max(200).optional().or(z.literal('')),
+    latitude: z.number().optional(),
+    longitude: z.number().optional(),
     importance: z.number().min(1).max(5).optional(),
     memberId: z.string().optional().or(z.literal('')),
 });
@@ -63,6 +65,8 @@ export function EventForm({
             eventDate: initialData?.eventDate ? initialData.eventDate.split('T')[0] : '',
             eventDateLunar: initialData?.eventDateLunar || '',
             location: initialData?.location || '',
+            latitude: initialData?.latitude,
+            longitude: initialData?.longitude,
             importance: initialData?.importance || 3,
             memberId: initialData?.memberId || '',
         },
@@ -78,6 +82,8 @@ export function EventForm({
             eventDate: new Date(data.eventDate).toISOString(),
             eventDateLunar: data.eventDateLunar || undefined,
             location: data.location || undefined,
+            latitude: data.latitude,
+            longitude: data.longitude,
             importance: data.importance,
             memberId: data.memberId || undefined,
         };
@@ -192,6 +198,36 @@ export function EventForm({
                 {errors.location && (
                     <p className="mt-1 text-sm text-red-600">{errors.location.message}</p>
                 )}
+            </div>
+
+            {/* GIS Location */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label htmlFor="latitude" className="block text-sm font-medium text-gray-700 mb-1">
+                        Vĩ độ
+                    </label>
+                    <input
+                        type="number"
+                        step="any"
+                        id="latitude"
+                        {...register('latitude', { valueAsNumber: true })}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Vĩ độ"
+                    />
+                </div>
+                <div>
+                    <label htmlFor="longitude" className="block text-sm font-medium text-gray-700 mb-1">
+                        Kinh độ
+                    </label>
+                    <input
+                        type="number"
+                        step="any"
+                        id="longitude"
+                        {...register('longitude', { valueAsNumber: true })}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Kinh độ"
+                    />
+                </div>
             </div>
 
             {/* Importance */}

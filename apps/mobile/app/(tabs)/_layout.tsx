@@ -39,6 +39,15 @@ export default function TabsLayout() {
                         }}
                     />
                     <Tabs.Screen
+                        name="map"
+                        options={{
+                            title: 'Bản Đồ',
+                            tabBarIcon: ({ color, size }) => (
+                                <Ionicons name="map" size={size} color={color} />
+                            ),
+                        }}
+                    />
+                    <Tabs.Screen
                         name="albums"
                         options={{
                             title: 'Album',

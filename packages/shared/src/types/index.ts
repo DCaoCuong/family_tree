@@ -86,7 +86,11 @@ export interface FamilyMemberDto {
     deathDate?: string;
     deathDateLunar?: string;
     birthPlace?: string;
+    birthLatitude?: number;
+    birthLongitude?: number;
     currentPlace?: string;
+    currentLatitude?: number;
+    currentLongitude?: number;
     occupation?: string;
     biography?: string;
     avatar?: string;
@@ -107,6 +111,11 @@ export interface CreateMemberDto {
     birthDate?: string;
     birthDateLunar?: string;
     birthPlace?: string;
+    birthLatitude?: number;
+    birthLongitude?: number;
+    currentPlace?: string;
+    currentLatitude?: number;
+    currentLongitude?: number;
     occupation?: string;
     biography?: string;
     fatherId?: string;
@@ -142,6 +151,8 @@ export interface TimelineEventDto {
     eventDate: string;
     eventDateLunar?: string;
     location?: string;
+    latitude?: number;
+    longitude?: number;
     importance: number;
     memberId?: string;
     memberName?: string;

@@ -9,6 +9,7 @@ import {
     Min,
     IsEnum,
     IsDateString,
+    IsNumber,
 } from 'class-validator';
 
 export enum Gender {
@@ -59,6 +60,22 @@ export class CreateFamilyMemberDto {
     @IsOptional()
     @IsString()
     currentPlace?: string;
+
+    @IsOptional()
+    @IsNumber()
+    birthLatitude?: number;
+
+    @IsOptional()
+    @IsNumber()
+    birthLongitude?: number;
+
+    @IsOptional()
+    @IsNumber()
+    currentLatitude?: number;
+
+    @IsOptional()
+    @IsNumber()
+    currentLongitude?: number;
 
     @IsOptional()
     @IsString()

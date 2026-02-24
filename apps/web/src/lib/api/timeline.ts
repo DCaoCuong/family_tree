@@ -33,6 +33,8 @@ export interface CreateTimelineEventDto {
     eventDate: string;
     eventDateLunar?: string;
     location?: string;
+    latitude?: number;
+    longitude?: number;
     importance?: number;
     memberId?: string;
 }

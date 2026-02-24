@@ -77,7 +77,11 @@ interface FormData {
     deathDate: string;
     deathDateLunar: string;
     birthPlace: string;
+    birthLatitude: string;
+    birthLongitude: string;
     currentPlace: string;
+    currentLatitude: string;
+    currentLongitude: string;
     occupation: string;
     biography: string;
     fatherId: string;
@@ -259,7 +263,11 @@ export default function MemberEditScreen() {
         deathDate: '',
         deathDateLunar: '',
         birthPlace: '',
+        birthLatitude: '',
+        birthLongitude: '',
         currentPlace: '',
+        currentLatitude: '',
+        currentLongitude: '',
         occupation: '',
         biography: '',
         fatherId: '',
@@ -283,7 +291,11 @@ export default function MemberEditScreen() {
                 deathDate: member.deathDate ?? '',
                 deathDateLunar: member.deathDateLunar ?? '',
                 birthPlace: member.birthPlace ?? '',
+                birthLatitude: member.birthLatitude?.toString() ?? '',
+                birthLongitude: member.birthLongitude?.toString() ?? '',
                 currentPlace: member.currentPlace ?? '',
+                currentLatitude: member.currentLatitude?.toString() ?? '',
+                currentLongitude: member.currentLongitude?.toString() ?? '',
                 occupation: member.occupation ?? '',
                 biography: member.biography ?? '',
                 fatherId: member.fatherId ?? '',
@@ -327,6 +339,10 @@ export default function MemberEditScreen() {
         if (formData.birthDate.trim()) payload.birthDate = formData.birthDate.trim();
         if (formData.birthDateLunar.trim()) payload.birthDateLunar = formData.birthDateLunar.trim();
         if (formData.birthPlace.trim()) payload.birthPlace = formData.birthPlace.trim();
+        if (formData.birthLatitude.trim()) payload.birthLatitude = parseFloat(formData.birthLatitude) || undefined;
+        if (formData.birthLongitude.trim()) payload.birthLongitude = parseFloat(formData.birthLongitude) || undefined;
+        if (formData.currentLatitude.trim()) payload.currentLatitude = parseFloat(formData.currentLatitude) || undefined;
+        if (formData.currentLongitude.trim()) payload.currentLongitude = parseFloat(formData.currentLongitude) || undefined;
         if (formData.occupation.trim()) payload.occupation = formData.occupation.trim();
         if (formData.biography.trim()) payload.biography = formData.biography.trim();
         if (formData.fatherId) payload.fatherId = formData.fatherId;
@@ -565,6 +581,31 @@ export default function MemberEditScreen() {
                             placeholder="Nhập nơi ở hiện tại"
                             placeholderTextColor={COLORS.textMuted}
                         />
+                    </View>
+
+                    <View style={styles.fieldRow}>
+                        <View style={[styles.fieldGroup, styles.fieldHalf]}>
+                            <Text style={styles.label}>Vĩ độ (Nơi ở)</Text>
+                            <TextInput
+                                style={styles.input}
+                                value={formData.currentLatitude}
+                                onChangeText={(v) => updateField('currentLatitude', v)}
+                                placeholder="Vĩ độ"
+                                keyboardType="numeric"
+                                placeholderTextColor={COLORS.textMuted}
+                            />
+                        </View>
+                        <View style={[styles.fieldGroup, styles.fieldHalf]}>
+                            <Text style={styles.label}>Kinh độ (Nơi ở)</Text>
+                            <TextInput
+                                style={styles.input}
+                                value={formData.currentLongitude}
+                                onChangeText={(v) => updateField('currentLongitude', v)}
+                                placeholder="Kinh độ"
+                                keyboardType="numeric"
+                                placeholderTextColor={COLORS.textMuted}
+                            />
+                        </View>
                     </View>
 
                     <View style={styles.fieldGroup}>

@@ -3,7 +3,7 @@
  * Branch and FamilyMember tables
  */
 
-import { pgTable, text, integer, timestamp, index } from 'drizzle-orm/pg-core';
+import { pgTable, text, integer, timestamp, index, real } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 import { genderEnum } from './enums';
 import { tenants } from './tenant';
@@ -68,7 +68,11 @@ export const familyMembers = pgTable(
 
         // Details
         birthPlace: text('birth_place'),
+        birthLatitude: real('birth_latitude'),
+        birthLongitude: real('birth_longitude'),
         currentPlace: text('current_place'),
+        currentLatitude: real('current_latitude'),
+        currentLongitude: real('current_longitude'),
         occupation: text('occupation'),
         biography: text('biography'),
         avatar: text('avatar'),

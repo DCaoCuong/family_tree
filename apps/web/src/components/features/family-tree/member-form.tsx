@@ -26,7 +26,11 @@ const memberFormSchema = z.object({
     deathDate: z.string().optional().or(z.literal('')),
     deathDateLunar: z.string().optional().or(z.literal('')),
     birthPlace: z.string().max(200).optional().or(z.literal('')),
+    birthLatitude: z.number().optional(),
+    birthLongitude: z.number().optional(),
     currentPlace: z.string().max(200).optional().or(z.literal('')),
+    currentLatitude: z.number().optional(),
+    currentLongitude: z.number().optional(),
     occupation: z.string().max(200).optional().or(z.literal('')),
     biography: z.string().max(5000).optional().or(z.literal('')),
     fatherId: z.string().optional().or(z.literal('')),
@@ -73,7 +77,11 @@ export function MemberForm({
             deathDate: initialData?.deathDate || '',
             deathDateLunar: initialData?.deathDateLunar || '',
             birthPlace: initialData?.birthPlace || '',
+            birthLatitude: initialData?.birthLatitude,
+            birthLongitude: initialData?.birthLongitude,
             currentPlace: initialData?.currentPlace || '',
+            currentLatitude: initialData?.currentLatitude,
+            currentLongitude: initialData?.currentLongitude,
             occupation: initialData?.occupation || '',
             biography: initialData?.biography || '',
             fatherId: initialData?.fatherId || '',
@@ -249,6 +257,41 @@ export function MemberForm({
                             {...register('currentPlace')}
                             type="text"
                             placeholder="Thành phố, Tỉnh"
+                            className="w-full px-4 py-2 bg-slate-800 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="flex gap-2">
+                        <input
+                            {...register('birthLatitude', { valueAsNumber: true })}
+                            type="number"
+                            step="any"
+                            placeholder="Vĩ độ nơi sinh"
+                            className="w-full px-4 py-2 bg-slate-800 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                        <input
+                            {...register('birthLongitude', { valueAsNumber: true })}
+                            type="number"
+                            step="any"
+                            placeholder="Kinh độ nơi sinh"
+                            className="w-full px-4 py-2 bg-slate-800 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                    </div>
+                    <div className="flex gap-2">
+                        <input
+                            {...register('currentLatitude', { valueAsNumber: true })}
+                            type="number"
+                            step="any"
+                            placeholder="Vĩ độ hiện tại"
+                            className="w-full px-4 py-2 bg-slate-800 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                        <input
+                            {...register('currentLongitude', { valueAsNumber: true })}
+                            type="number"
+                            step="any"
+                            placeholder="Kinh độ hiện tại"
                             className="w-full px-4 py-2 bg-slate-800 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                     </div>
