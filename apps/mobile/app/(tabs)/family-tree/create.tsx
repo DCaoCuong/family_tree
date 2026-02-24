@@ -65,6 +65,7 @@ interface FormData {
     fullName: string;
     birthName: string;
     alias: string;
+    posthumousName: string;
     gender: Gender;
     generation: number;
     birthDate: string;
@@ -240,6 +241,7 @@ export default function MemberCreateScreen() {
         fullName: '',
         birthName: '',
         alias: '',
+        posthumousName: '',
         gender: 'MALE',
         generation: 1,
         birthDate: '',
@@ -281,6 +283,7 @@ export default function MemberCreateScreen() {
 
         if (formData.birthName.trim()) payload.birthName = formData.birthName.trim();
         if (formData.alias.trim()) payload.alias = formData.alias.trim();
+        if (formData.posthumousName.trim()) payload.posthumousName = formData.posthumousName.trim();
         if (formData.birthDate.trim()) payload.birthDate = formData.birthDate.trim();
         if (formData.birthDateLunar.trim()) payload.birthDateLunar = formData.birthDateLunar.trim();
         if (formData.birthPlace.trim()) payload.birthPlace = formData.birthPlace.trim();
@@ -391,12 +394,23 @@ export default function MemberCreateScreen() {
                     </View>
 
                     <View style={styles.fieldGroup}>
-                        <Text style={styles.label}>Bí danh / Tên thường gọi</Text>
+                        <Text style={styles.label}>Bí danh / Tên tự</Text>
                         <TextInput
                             style={styles.input}
                             value={formData.alias}
                             onChangeText={(v) => updateField('alias', v)}
                             placeholder="Nhập bí danh"
+                            placeholderTextColor={COLORS.textMuted}
+                        />
+                    </View>
+
+                    <View style={styles.fieldGroup}>
+                        <Text style={styles.label}>Thụy hiệu (Tên sau khi mất)</Text>
+                        <TextInput
+                            style={styles.input}
+                            value={formData.posthumousName}
+                            onChangeText={(v) => updateField('posthumousName', v)}
+                            placeholder="Nhập thụy hiệu"
                             placeholderTextColor={COLORS.textMuted}
                         />
                     </View>

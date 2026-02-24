@@ -41,6 +41,7 @@ export class FamilyTreeService {
                 fullName: dto.fullName,
                 birthName: dto.birthName,
                 alias: dto.alias,
+                posthumousName: dto.posthumousName,
                 gender: dto.gender,
                 generation: dto.generation,
                 birthDate: dto.birthDate ? new Date(dto.birthDate) : undefined,

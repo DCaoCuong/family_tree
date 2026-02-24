@@ -57,6 +57,7 @@ export const familyMembers = pgTable(
         fullName: text('full_name').notNull(),
         birthName: text('birth_name'), // Tên húy
         alias: text('alias'), // Tên tự
+        posthumousName: text('posthumous_name'), // Thụy hiệu
         gender: genderEnum('gender').notNull(),
         generation: integer('generation').notNull(), // Đời thứ mấy
 

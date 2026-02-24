@@ -5,6 +5,7 @@
 
 'use client';
 
+import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -19,6 +20,7 @@ const memberFormSchema = z.object({
     fullName: z.string().min(2, 'Họ tên phải có ít nhất 2 ký tự').max(100, 'Họ tên quá dài'),
     birthName: z.string().max(100).optional().or(z.literal('')),
     alias: z.string().max(100).optional().or(z.literal('')),
+    posthumousName: z.string().max(100).optional().or(z.literal('')),
     gender: z.enum(['MALE', 'FEMALE', 'OTHER'] as const),
     generation: z.number().int().min(1, 'Đời phải lớn hơn 0'),
     birthDate: z.string().optional().or(z.literal('')),
@@ -70,6 +72,7 @@ export function MemberForm({
             fullName: initialData?.fullName || '',
             birthName: initialData?.birthName || '',
             alias: initialData?.alias || '',
+            posthumousName: initialData?.posthumousName || '',
             gender: initialData?.gender || 'MALE',
             generation: initialData?.generation || 1,
             birthDate: initialData?.birthDate || '',
@@ -122,30 +125,6 @@ export function MemberForm({
                     )}
                 </div>
 
-                {/* Birth Name & Alias */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label htmlFor="birthName" className="block text-sm font-medium text-gray-300 mb-2">
-                            Tên khai sinh
-                        </label>
-                        <input
-                            {...register('birthName')}
-                            type="text"
-                            className="w-full px-4 py-2 bg-slate-800 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-                    </div>
-                    <div>
-                        <label htmlFor="alias" className="block text-sm font-medium text-gray-300 mb-2">
-                            Bí danh / Biệt hiệu
-                        </label>
-                        <input
-                            {...register('alias')}
-                            type="text"
-                            className="w-full px-4 py-2 bg-slate-800 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-                    </div>
-                </div>
-
                 {/* Gender & Generation */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -178,7 +157,56 @@ export function MemberForm({
                 </div>
             </div>
 
-            {/* Dates */}
+            {/* Cultural Names Section */}
+            <div className="space-y-4">
+                <div className="flex items-center gap-2 pb-1 border-b border-white/10">
+                    <span className="text-base">🏮</span>
+                    <h3 className="text-lg font-semibold text-white">Tên theo văn hoá</h3>
+                </div>
+                <p className="text-xs text-gray-500">Các tên theo truyền thống gia phả Việt Nam</p>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label htmlFor="birthName" className="block text-sm font-medium text-gray-300 mb-1">
+                            Tên húy
+                            <span className="ml-1 text-xs text-gray-500 font-normal">(Húy danh)</span>
+                        </label>
+                        <input
+                            {...register('birthName')}
+                            id="birthName"
+                            type="text"
+                            className="w-full px-4 py-2 bg-slate-800 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                            placeholder="Tên khai sinh"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="alias" className="block text-sm font-medium text-gray-300 mb-1">
+                            Tên tự
+                            <span className="ml-1 text-xs text-gray-500 font-normal">(Tự danh)</span>
+                        </label>
+                        <input
+                            {...register('alias')}
+                            id="alias"
+                            type="text"
+                            className="w-full px-4 py-2 bg-slate-800 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                            placeholder="Bí danh / Biệt hiệu"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="posthumousName" className="block text-sm font-medium text-gray-300 mb-1">
+                            Thụy hiệu
+                            <span className="ml-1 text-xs text-gray-500 font-normal">(Tên sau khi mất)</span>
+                        </label>
+                        <input
+                            {...register('posthumousName')}
+                            id="posthumousName"
+                            type="text"
+                            className="w-full px-4 py-2 bg-slate-800 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                            placeholder="Thụy danh"
+                        />
+                    </div>
+                </div>
+            </div>
             <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-white">Ngày tháng</h3>
 
@@ -349,4 +377,4 @@ export function MemberForm({
             </div>
         </form>
     );
-}
+};

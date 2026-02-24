@@ -30,6 +30,10 @@ export class CreateFamilyMemberDto {
     @IsString()
     alias?: string;
 
+    @IsOptional()
+    @IsString()
+    posthumousName?: string;
+
     @IsEnum(Gender)
     gender: Gender;
 

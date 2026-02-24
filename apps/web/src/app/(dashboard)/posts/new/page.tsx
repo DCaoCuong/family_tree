@@ -9,19 +9,20 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { PostForm } from '@/components/features/posts/post-form';
 import { useCreatePost } from '@/hooks/use-posts';
-import type { CreatePostDto } from '@/lib/api/posts';
+import type { CreatePostDto, UpdatePostDto } from '@/lib/api/posts';
+import type { JSX } from 'react';
 
 // ============================================
 // Page Component
 // ============================================
 
-export default function NewPostPage() {
+export default function NewPostPage(): JSX.Element {
     const router = useRouter();
     const { create, isLoading } = useCreatePost();
 
-    const handleSubmit = async (data: CreatePostDto) => {
+    const handleSubmit = async (data: CreatePostDto | UpdatePostDto) => {
         try {
-            const post = await create(data);
+            const post = await create(data as CreatePostDto);
             // Redirect to the post detail page after creation
             router.push(`/posts/${post.slug}`);
         } catch (error) {

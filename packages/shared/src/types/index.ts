@@ -79,6 +79,7 @@ export interface FamilyMemberDto {
     fullName: string;
     birthName?: string;
     alias?: string;
+    posthumousName?: string;
     gender: Gender;
     generation: number;
     birthDate?: string;
@@ -106,6 +107,7 @@ export interface CreateMemberDto {
     fullName: string;
     birthName?: string;
     alias?: string;
+    posthumousName?: string;
     gender: Gender;
     generation: number;
     birthDate?: string;

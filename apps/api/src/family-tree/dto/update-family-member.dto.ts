@@ -27,6 +27,10 @@ export class UpdateFamilyMemberDto {
     alias?: string;
 
     @IsOptional()
+    @IsString()
+    posthumousName?: string;
+
+    @IsOptional()
     @IsEnum(Gender)
     gender?: Gender;
 

@@ -224,6 +224,9 @@ export default function MemberDetailScreen() {
                     {member.alias && (
                         <InfoRow icon="pricetag-outline" label="Bí danh" value={member.alias} />
                     )}
+                    {member.posthumousName && (
+                        <InfoRow icon="ribbon-outline" label="Thụy hiệu" value={member.posthumousName} />
+                    )}
                     <InfoRow icon="calendar-outline" label="Ngày sinh" value={formatDate(member.birthDate)} />
                     {member.birthDateLunar && (
                         <InfoRow icon="moon-outline" label="Ngày sinh (ÂL)" value={member.birthDateLunar} />
