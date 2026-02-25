@@ -15,6 +15,7 @@ import { TimelineModule } from './timeline/timeline.module';
 import { TraditionsModule } from './traditions/traditions.module';
 import { MediaModule } from './media/media.module';
 import { PostsModule } from './posts/posts.module';
+import { ExportModule } from './export/export.module';
 
 @Module({
     imports: [
@@ -37,6 +38,7 @@ import { PostsModule } from './posts/posts.module';
         TraditionsModule,
         MediaModule,
         PostsModule,
+        ExportModule,
     ],
 })
 export class AppModule { }

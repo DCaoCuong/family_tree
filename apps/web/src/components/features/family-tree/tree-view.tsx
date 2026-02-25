@@ -23,6 +23,7 @@ import { ZoomIn, ZoomOut, Maximize, } from 'lucide-react';
 import { MemberNode, type MemberNodeData } from './member-node';
 import type { FamilyMemberDto } from '@repo/shared/types';
 import type { TreeNode } from '@/lib/api/family-tree';
+import { ExportTreeDialog } from './export-tree-dialog';
 
 import 'reactflow/dist/style.css';
 
@@ -182,6 +183,7 @@ export function TreeView({ treeData, onNodeClick, selectedMemberId }: TreeViewPr
     const [nodes, setNodes, onNodesChange] = useNodesState([]);
     const [edges, setEdges, onEdgesChange] = useEdgesState([]);
     const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+    const [rfInstance, setRfInstance] = useState<any>(null);
 
     // Handle node expansion
     const handleExpand = useCallback((id: string) => {
@@ -235,7 +237,7 @@ export function TreeView({ treeData, onNodeClick, selectedMemberId }: TreeViewPr
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
                 onNodeClick={handleNodeClick}
-                nodeTypes={nodeTypes}
+                onInit={setRfInstance}
                 fitView
                 minZoom={0.1}
                 maxZoom={1.5}
@@ -259,7 +261,10 @@ export function TreeView({ treeData, onNodeClick, selectedMemberId }: TreeViewPr
                     }}
                     maskColor="rgba(15, 23, 42, 0.8)"
                 />
-                <Panel position="top-right" className="bg-slate-800/90 backdrop-blur-sm border border-white/10 rounded-lg p-3 m-4">
+                <Panel position="top-right" className="bg-slate-800/90 backdrop-blur-sm border border-white/10 rounded-lg p-3 m-4 flex flex-col gap-4 min-w-[200px]">
+                    <div className="flex justify-end border-b border-white/10 pb-3">
+                        {treeData?.id ? <ExportTreeDialog treeId={treeData.id} rfInstance={rfInstance} /> : null}
+                    </div>
                     <div className="text-xs text-gray-400 space-y-1">
                         <p>💡 <strong>Mẹo:</strong></p>
                         <p>• Click vào node để xem chi tiết</p>
