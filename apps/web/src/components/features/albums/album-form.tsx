@@ -72,7 +72,7 @@ export function AlbumForm({
                     type="text"
                     id="title"
                     {...register('title')}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                     placeholder="Nhập tiêu đề album"
                 />
                 {errors.title && (
@@ -89,7 +89,7 @@ export function AlbumForm({
                     id="description"
                     {...register('description')}
                     rows={4}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                     placeholder="Mô tả về album này"
                 />
                 {errors.description && (

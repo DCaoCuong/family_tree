@@ -4,9 +4,9 @@
  */
 
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { eq } from 'drizzle-orm';
+import { eq, and } from 'drizzle-orm';
 import { DatabaseService } from '../database/database.service';
-import { tenants, tenantUsers } from '@repo/database/schema';
+import { tenants, tenantUsers, users } from '@repo/database/schema';
 import { slugify } from '@repo/shared';
 import { CreateTenantDto } from './dto/create-tenant.dto';
 
@@ -87,6 +87,19 @@ export class TenantsService {
      * Add a user to tenant
      */
     async addMember(tenantId: string, userId: string, role: string = 'MEMBER') {
+        const existing = await this.databaseService.db
+            .select()
+            .from(tenantUsers)
+            .where(and(
+                eq(tenantUsers.tenantId, tenantId),
+                eq(tenantUsers.userId, userId)
+            ))
+            .limit(1);
+
+        if (existing[0]) {
+            return existing[0];
+        }
+
         const [membership] = await this.databaseService.db
             .insert(tenantUsers)
             .values({
@@ -100,13 +113,67 @@ export class TenantsService {
     }
 
     /**
-     * Get tenant members
+     * Get tenant members with user details
      */
     async getMembers(tenantId: string) {
         return await this.databaseService.db
-            .select()
+            .select({
+                id: tenantUsers.id,
+                role: tenantUsers.role,
+                createdAt: tenantUsers.createdAt,
+                user: {
+                    id: users.id,
+                    name: users.name,
+                    email: users.email,
+                    avatar: users.avatar,
+                },
+            })
             .from(tenantUsers)
+            .innerJoin(users, eq(tenantUsers.userId, users.id))
             .where(eq(tenantUsers.tenantId, tenantId));
+    }
+
+    /**
+     * Update member role
+     */
+    async updateMember(tenantId: string, userId: string, role: string) {
+        const [membership] = await this.databaseService.db
+            .update(tenantUsers)
+            .set({
+                role: role as 'OWNER' | 'ADMIN' | 'EDITOR' | 'MEMBER' | 'GUEST',
+            })
+            .where(and(
+                eq(tenantUsers.tenantId, tenantId),
+                eq(tenantUsers.userId, userId)
+            ))
+            .returning();
+
+        if (!membership) {
+            throw new NotFoundException('Membership not found');
+        }
+
+        return membership;
+    }
+
+    /**
+     * Remove member from tenant
+     */
+    async removeMember(tenantId: string, userId: string) {
+        // Prevention: Check if user is not the last owner? (Business logic)
+
+        const [result] = await this.databaseService.db
+            .delete(tenantUsers)
+            .where(and(
+                eq(tenantUsers.tenantId, tenantId),
+                eq(tenantUsers.userId, userId)
+            ))
+            .returning();
+
+        if (!result) {
+            throw new NotFoundException('Membership not found');
+        }
+
+        return { success: true };
     }
 
     /**

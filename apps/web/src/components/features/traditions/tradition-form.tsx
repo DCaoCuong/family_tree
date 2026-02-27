@@ -94,7 +94,7 @@ export function TraditionForm({
                     type="text"
                     id="title"
                     {...register('title')}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                     placeholder="Nhập tiêu đề truyền thống"
                 />
                 {errors.title && (
@@ -111,7 +111,7 @@ export function TraditionForm({
                     id="description"
                     {...register('description')}
                     rows={6}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                     placeholder="Mô tả chi tiết về truyền thống này"
                 />
                 {errors.description && (
@@ -127,7 +127,7 @@ export function TraditionForm({
                 <select
                     id="category"
                     {...register('category')}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                 >
                     {categories.map((category) => (
                         <option key={category} value={category}>
@@ -149,7 +149,7 @@ export function TraditionForm({
                     type="text"
                     id="recurringDate"
                     {...register('recurringDate')}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                     placeholder="VD: 1-1 (mùng 1 tháng 1), 5-5 (mùng 5 tháng 5)"
                 />
                 <p className="mt-1 text-xs text-gray-500">

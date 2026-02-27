@@ -14,6 +14,7 @@ import {
     Query,
     UseGuards,
     Request,
+    Inject,
 } from '@nestjs/common';
 import { FamilyTreeService } from './family-tree.service';
 import { CreateFamilyMemberDto, UpdateFamilyMemberDto, QueryFamilyMemberDto } from './dto';
@@ -24,7 +25,10 @@ import { Roles } from '../common/decorators/roles.decorator';
 @Controller(':tenantSlug/family-members')
 @UseGuards(JwtAuthGuard, TenantGuard)
 export class FamilyTreeController {
-    constructor(private readonly familyTreeService: FamilyTreeService) { }
+    constructor(
+        @Inject(FamilyTreeService)
+        private readonly familyTreeService: FamilyTreeService
+    ) { }
 
     /**
      * Create a new family member

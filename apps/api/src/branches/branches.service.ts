@@ -3,7 +3,7 @@
  * Business logic for branch CRUD and permissions
  */
 
-import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
+import { Injectable, NotFoundException, ForbiddenException, Inject } from '@nestjs/common';
 import { eq, and, sql, asc } from 'drizzle-orm';
 import { DatabaseService } from '../database/database.service';
 import { branches, branchPermissions, familyMembers, tenantUsers } from '@repo/database/schema';
@@ -11,7 +11,10 @@ import { CreateBranchDto, UpdateBranchDto } from './dto';
 
 @Injectable()
 export class BranchesService {
-    constructor(private readonly db: DatabaseService) { }
+    constructor(
+        @Inject(DatabaseService)
+        private readonly db: DatabaseService
+    ) { }
 
     /**
      * Create a new branch

@@ -1,17 +1,3 @@
-/**
- * Traditions Page
- * Main page for displaying and managing family traditions
- */
-
-import type { Metadata } from 'next';
-import { generateListPageMetadata } from '@/lib/seo';
-
-export const metadata: Metadata = generateListPageMetadata(
-    'Truyền thống',
-    'Quản lý và bảo tồn truyền thống gia đình',
-    '/traditions'
-);
-
 'use client';
 
 import { useState } from 'react';
@@ -113,7 +99,7 @@ export default function TraditionsPage() {
                             value={searchTerm}
                             onChange={(e) => handleSearch(e.target.value)}
                             placeholder="Tìm kiếm truyền thống..."
-                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                         />
                     </div>
                 </div>

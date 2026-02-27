@@ -14,6 +14,7 @@ import {
     Query,
     UseGuards,
     Request,
+    Inject,
 } from '@nestjs/common';
 import { TimelineService } from './timeline.service';
 import { CreateTimelineEventDto, UpdateTimelineEventDto, QueryTimelineEventDto } from './dto';
@@ -24,7 +25,10 @@ import { Roles } from '../common/decorators/roles.decorator';
 @Controller(':tenantSlug/timeline')
 @UseGuards(JwtAuthGuard, TenantGuard)
 export class TimelineController {
-    constructor(private readonly timelineService: TimelineService) { }
+    constructor(
+        @Inject(TimelineService)
+        private readonly timelineService: TimelineService
+    ) { }
 
     /**
      * Create a new timeline event

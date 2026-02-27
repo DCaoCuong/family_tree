@@ -14,6 +14,7 @@ import {
     Query,
     UseGuards,
     Request,
+    Inject,
 } from '@nestjs/common';
 import { TraditionsService } from './traditions.service';
 import { CreateTraditionDto, UpdateTraditionDto } from './dto';
@@ -24,7 +25,10 @@ import { Roles } from '../common/decorators/roles.decorator';
 @Controller(':tenantSlug/traditions')
 @UseGuards(JwtAuthGuard, TenantGuard)
 export class TraditionsController {
-    constructor(private readonly traditionsService: TraditionsService) { }
+    constructor(
+        @Inject(TraditionsService)
+        private readonly traditionsService: TraditionsService
+    ) { }
 
     /**
      * Create a new tradition

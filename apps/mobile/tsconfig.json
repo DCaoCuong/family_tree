@@ -1,35 +1,33 @@
 {
-    "extends": "@repo/config/tsconfig.base.json",
-    "compilerOptions": {
-        "strict": true,
-        "experimentalDecorators": true,
-        "jsx": "react-native",
-        "lib": [
-            "ES2022"
-        ],
-        "module": "ESNext",
-        "moduleResolution": "bundler",
-        "types": [
-            "node"
-        ],
-        "verbatimModuleSyntax": false,
-        "baseUrl": ".",
-        "paths": {
-            "@/*": [
-                "./*"
-            ],
-            "react": [
-                "./node_modules/@types/react"
-            ]
-        }
-    },
-    "include": [
-        "**/*.ts",
-        "**/*.tsx",
-        ".expo/types/**/*.ts",
-        "expo-env.d.ts"
+  "extends": "@repo/config/tsconfig.base.json",
+  "compilerOptions": {
+    "strict": true,
+    "experimentalDecorators": true,
+    "jsx": "react-native",
+    "lib": [
+      "ES2022"
     ],
-    "exclude": [
-        "node_modules"
-    ]
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": [
+      "node"
+    ],
+    "verbatimModuleSyntax": false,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "react": [
+        "./node_modules/@types/react"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

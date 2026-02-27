@@ -66,8 +66,7 @@ export default function RegisterPage() {
             await registerUser({
                 email: data.email,
                 password: data.password,
-                firstName: data.firstName,
-                lastName: data.lastName,
+                name: `${data.firstName} ${data.lastName}`,
             });
             router.push('/');
         } catch {

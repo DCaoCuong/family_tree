@@ -7,22 +7,21 @@ export interface User {
     email: string;
     firstName?: string;
     lastName?: string;
-    role: string;
+    role?: string;
     tenantId?: string;
     createdAt: string;
     updatedAt: string;
 }
 
 interface LoginResponse {
-    access_token: string;
+    accessToken: string;
     user: User;
 }
 
 interface RegisterDto {
     email: string;
     password: string;
-    firstName?: string;
-    lastName?: string;
+    name: string;
 }
 
 interface AuthState {
@@ -63,11 +62,11 @@ export const useAuthStore = create<AuthStore>()(
                     });
 
                     // Store token in localStorage for apiClient
-                    localStorage.setItem('auth_token', response.access_token);
+                    localStorage.setItem('auth_token', response.accessToken);
 
                     set({
                         user: response.user,
-                        token: response.access_token,
+                        token: response.accessToken,
                         isLoading: false,
                         error: null,
                     });
@@ -84,11 +83,11 @@ export const useAuthStore = create<AuthStore>()(
                     const response = await api.post<LoginResponse>('/auth/register', data);
 
                     // Store token in localStorage for apiClient
-                    localStorage.setItem('auth_token', response.access_token);
+                    localStorage.setItem('auth_token', response.accessToken);
 
                     set({
                         user: response.user,
-                        token: response.access_token,
+                        token: response.accessToken,
                         isLoading: false,
                         error: null,
                     });
@@ -122,7 +121,7 @@ export const useAuthStore = create<AuthStore>()(
                 if (!token) return;
 
                 try {
-                    const user = await api.get<User>('/auth/profile');
+                    const user = await api.get<User>('/auth/me');
                     set({ user });
                 } catch {
                     // Token invalid, logout

@@ -3,7 +3,7 @@
  * Business logic for traditions CRUD and recurring events
  */
 
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Inject } from '@nestjs/common';
 import { eq, and, sql, like, asc } from 'drizzle-orm';
 import { DatabaseService } from '../database/database.service';
 import { traditions } from '@repo/database/schema';
@@ -11,7 +11,10 @@ import { CreateTraditionDto, UpdateTraditionDto } from './dto';
 
 @Injectable()
 export class TraditionsService {
-    constructor(private readonly db: DatabaseService) { }
+    constructor(
+        @Inject(DatabaseService)
+        private readonly db: DatabaseService
+    ) { }
 
     /**
      * Create a new tradition

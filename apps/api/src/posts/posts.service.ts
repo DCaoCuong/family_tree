@@ -3,7 +3,7 @@
  * Business logic for posts and comments CRUD with slug generation
  */
 
-import { Injectable, NotFoundException, ForbiddenException, ConflictException } from '@nestjs/common';
+import { Injectable, NotFoundException, ForbiddenException, ConflictException, Inject } from '@nestjs/common';
 import { eq, and, sql, desc, asc } from 'drizzle-orm';
 import { DatabaseService } from '../database/database.service';
 import { posts, comments } from '@repo/database/schema';
@@ -11,7 +11,10 @@ import { CreatePostDto, UpdatePostDto, CreateCommentDto, UpdateCommentDto } from
 
 @Injectable()
 export class PostsService {
-    constructor(private readonly db: DatabaseService) { }
+    constructor(
+        @Inject(DatabaseService)
+        private readonly db: DatabaseService
+    ) { }
 
     // ==================== UTILITY ====================
 

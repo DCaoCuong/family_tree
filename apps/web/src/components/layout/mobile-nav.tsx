@@ -46,20 +46,20 @@ export function MobileNav() {
             />
 
             {/* Slide-in Panel */}
-            <div className="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 border-r border-white/5 md:hidden animate-in slide-in-from-left duration-300">
+            <div className="fixed inset-y-0 left-0 z-50 w-72 bg-sidebar border-r border-border-subtle md:hidden animate-in slide-in-from-left duration-300">
                 {/* Header */}
-                <div className="flex items-center justify-between h-16 px-4 border-b border-white/5">
+                <div className="flex items-center justify-between h-16 px-4 border-b border-border-subtle">
                     <Link
                         href="/"
                         onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center gap-3"
                     >
                         <span className="text-2xl">🏠</span>
-                        <span className="text-lg font-bold text-white">Gia Phả</span>
+                        <span className="text-lg font-bold text-foreground">Gia Phả</span>
                     </Link>
                     <button
                         onClick={() => setMobileMenuOpen(false)}
-                        className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                        className="p-2 rounded-lg text-sidebar-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                     >
                         <X className="h-5 w-5" />
                     </button>
@@ -82,14 +82,14 @@ export function MobileNav() {
                                 className={cn(
                                     'flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all duration-200',
                                     isActive
-                                        ? 'bg-blue-600/20 text-blue-400'
-                                        : 'text-gray-400 hover:text-white hover:bg-white/5'
+                                        ? 'bg-blue-600/10 text-blue-600 dark:text-blue-400'
+                                        : 'text-sidebar-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5'
                                 )}
                             >
                                 <Icon
                                     className={cn(
                                         'h-5 w-5 flex-shrink-0',
-                                        isActive ? 'text-blue-400' : 'text-gray-500'
+                                        isActive ? 'text-blue-600 dark:text-blue-400' : 'text-gray-500'
                                     )}
                                 />
                                 <span>{item.label}</span>

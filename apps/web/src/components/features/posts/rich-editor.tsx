@@ -83,8 +83,8 @@ export function RichEditor({ value, onChange, placeholder, disabled }: RichEdito
                     type="button"
                     onClick={() => setShowPreview(!showPreview)}
                     className={`px-3 py-1 text-sm rounded transition-colors ${showPreview
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-white text-gray-700 hover:bg-gray-100'
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-white text-gray-700 hover:bg-gray-100'
                         }`}
                 >
                     {showPreview ? 'Chỉnh sửa' : 'Xem trước'}
@@ -114,7 +114,7 @@ export function RichEditor({ value, onChange, placeholder, disabled }: RichEdito
                         onChange={(e) => onChange(e.target.value)}
                         placeholder={placeholder || 'Nhập nội dung bài viết...'}
                         disabled={disabled}
-                        className="w-full p-4 min-h-[300px] focus:outline-none resize-none disabled:bg-gray-50 disabled:text-gray-500"
+                        className="w-full p-4 min-h-[300px] focus:outline-none resize-none text-gray-900 disabled:bg-gray-50 disabled:text-gray-500"
                     />
                 )}
             </div>

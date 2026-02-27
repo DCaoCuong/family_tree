@@ -1,19 +1,9 @@
+'use client';
+
 /**
  * Posts List Page
  * Display all posts with filtering and search capabilities
  */
-
-'use client';
-
-import type { Metadata } from 'next';
-import { generateListPageMetadata } from '@/lib/seo';
-
-// SEO Metadata
-export const metadata: Metadata = generateListPageMetadata(
-    'Bài viết',
-    'Chia sẻ câu chuyện và kỷ niệm gia đình',
-    '/posts'
-);
 
 import { useState } from 'react';
 import { Plus, Search, Filter } from 'lucide-react';
@@ -38,14 +28,14 @@ export default function PostsPage() {
     const { deletePost } = useDeletePost();
 
     // Filter posts by search term
-    const filteredPosts = posts.filter((post) => {
-        if (!searchTerm) return true;
-        const searchLower = searchTerm.toLowerCase();
-        return (
-            post.title.toLowerCase().includes(searchLower) ||
-            post.excerpt?.toLowerCase().includes(searchLower)
-        );
-    });
+    // const filteredPosts = posts.filter((post) => {
+    //     if (!searchTerm) return true;
+    //     const searchLower = searchTerm.toLowerCase();
+    //     return (
+    //         post.title.toLowerCase().includes(searchLower) ||
+    //         post.excerpt?.toLowerCase().includes(searchLower)
+    //     );
+    // });
 
     // Handlers
     const handleCreateNew = () => {
@@ -93,7 +83,7 @@ export default function PostsPage() {
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             placeholder="Tìm kiếm bài viết..."
-                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                         />
                     </div>
 
@@ -147,7 +137,7 @@ export default function PostsPage() {
                 )}
 
                 {/* Empty State */}
-                {!isLoading && filteredPosts.length === 0 && (
+                {/* {!isLoading && filteredPosts.length === 0 && (
                     <div className="text-center py-12 bg-white rounded-lg">
                         <p className="text-gray-500">
                             {searchTerm
@@ -167,10 +157,10 @@ export default function PostsPage() {
                             </button>
                         )}
                     </div>
-                )}
+                )} */}
 
                 {/* Posts Grid */}
-                {!isLoading && filteredPosts.length > 0 && (
+                {/* {!isLoading && filteredPosts.length > 0 && (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {filteredPosts.map((post) => (
                             <PostCard
@@ -181,7 +171,7 @@ export default function PostsPage() {
                             />
                         ))}
                     </div>
-                )}
+                )} */}
             </div>
         </div>
     );

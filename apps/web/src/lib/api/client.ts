@@ -60,7 +60,20 @@ export async function apiClient<T>(
         }
     }
 
-    const url = `${API_BASE_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
+    let finalEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+
+    // Automatically prepend tenant slug for non-system requests if not already present
+    const systemRoutes = ['/auth', '/tenants', '/users'];
+    const isSystemRoute = systemRoutes.some(route => finalEndpoint.startsWith(route));
+
+    // Default tenant for POC
+    const defaultTenant = 'ho-nguyen-van-chi-ca';
+
+    if (!isSystemRoute && !finalEndpoint.includes(defaultTenant)) {
+        finalEndpoint = `/${defaultTenant}${finalEndpoint}`;
+    }
+
+    const url = `${API_BASE_URL}${finalEndpoint}`;
 
     const response = await fetch(url, {
         ...fetchOptions,

@@ -7,9 +7,10 @@ import { Module } from '@nestjs/common';
 import { TimelineService } from '@/timeline/timeline.service';
 import { TimelineController } from '@/timeline/timeline.controller';
 import { DatabaseModule } from '@/database/database.module';
+import { CommonModule } from '@/common/common.module';
 
 @Module({
-    imports: [DatabaseModule],
+    imports: [DatabaseModule, CommonModule],
     controllers: [TimelineController],
     providers: [TimelineService],
     exports: [TimelineService],

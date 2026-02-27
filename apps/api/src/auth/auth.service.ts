@@ -3,36 +3,48 @@
  * Handles user authentication logic
  */
 
-import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
+import { Injectable, UnauthorizedException, ConflictException, Inject, forwardRef } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { UsersService } from '../users/users.service';
 import { RegisterDto } from './dto/register.dto';
-import { LoginDto } from './dto/login.dto';
 
 @Injectable()
 export class AuthService {
+    @Inject(JwtService)
+    private readonly jwtService: JwtService;
+
     constructor(
+        @Inject(forwardRef(() => UsersService))
         private readonly usersService: UsersService,
-        private readonly jwtService: JwtService,
     ) { }
 
     /**
      * Validate user credentials
      */
     async validateUser(email: string, password: string): Promise<{ id: string; email: string; name: string } | null> {
+        console.log(`DEBUG: Attempting to validate user: ${email}`);
+        if (!this.usersService) {
+            console.error('ERROR: usersService is undefined in AuthService');
+            throw new Error('Internal authentication error: usersService not initialized');
+        }
+
         const user = await this.usersService.findByEmail(email);
 
         if (!user) {
+            console.warn(`DEBUG: User not found for email: ${email}`);
             return null;
         }
 
+        console.log(`DEBUG: User found, comparing passwords for: ${email}`);
         const isValid = await bcrypt.compare(password, user.passwordHash);
 
         if (!isValid) {
+            console.warn(`DEBUG: Password mismatch for user: ${email}`);
             return null;
         }
 
+        console.log(`DEBUG: Validation successful for: ${email}`);
         const { passwordHash: _, ...result } = user;
         return result as { id: string; email: string; name: string };
     }
@@ -65,9 +77,7 @@ export class AuthService {
     /**
      * Login user
      */
-    async login(dto: LoginDto) {
-        const user = await this.validateUser(dto.email, dto.password);
-
+    async login(user: any) {
         if (!user) {
             throw new UnauthorizedException('Invalid credentials');
         }
@@ -78,7 +88,7 @@ export class AuthService {
     /**
      * Generate JWT tokens
      */
-    private generateTokens(user: { id: string; email: string }) {
+    private generateTokens(user: { id: string; email: string; name: string }) {
         const payload = {
             sub: user.id,
             email: user.email,
@@ -89,6 +99,7 @@ export class AuthService {
             user: {
                 id: user.id,
                 email: user.email,
+                name: user.name,
             },
         };
     }

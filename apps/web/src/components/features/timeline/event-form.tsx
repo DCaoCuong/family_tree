@@ -104,7 +104,7 @@ export function EventForm({
                     type="text"
                     id="title"
                     {...register('title')}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                     placeholder="Nhập tiêu đề sự kiện"
                 />
                 {errors.title && (
@@ -121,7 +121,7 @@ export function EventForm({
                     id="description"
                     {...register('description')}
                     rows={4}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                     placeholder="Mô tả chi tiết về sự kiện"
                 />
                 {errors.description && (
@@ -137,7 +137,7 @@ export function EventForm({
                 <select
                     id="eventType"
                     {...register('eventType')}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                 >
                     {eventTypes.map((type) => (
                         <option key={type} value={type}>
@@ -160,7 +160,7 @@ export function EventForm({
                         type="date"
                         id="eventDate"
                         {...register('eventDate')}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                     />
                     {errors.eventDate && (
                         <p className="mt-1 text-sm text-red-600">{errors.eventDate.message}</p>
@@ -175,7 +175,7 @@ export function EventForm({
                         type="text"
                         id="eventDateLunar"
                         {...register('eventDateLunar')}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                         placeholder="VD: 15/08/Giáp Tý"
                     />
                     {errors.eventDateLunar && (
@@ -193,7 +193,7 @@ export function EventForm({
                     type="text"
                     id="location"
                     {...register('location')}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                     placeholder="Nhập địa điểm"
                 />
                 {errors.location && (
@@ -212,7 +212,7 @@ export function EventForm({
                         step="any"
                         id="latitude"
                         {...register('latitude', { valueAsNumber: true })}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                         placeholder="Vĩ độ"
                     />
                 </div>
@@ -225,7 +225,7 @@ export function EventForm({
                         step="any"
                         id="longitude"
                         {...register('longitude', { valueAsNumber: true })}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                         placeholder="Kinh độ"
                     />
                 </div>

@@ -14,6 +14,7 @@ import {
     Query,
     UseGuards,
     Request,
+    Inject,
 } from '@nestjs/common';
 import { PostsService } from './posts.service';
 import { CreatePostDto, UpdatePostDto } from './dto';
@@ -24,7 +25,10 @@ import { Roles } from '../common/decorators/roles.decorator';
 @Controller(':tenantSlug/posts')
 @UseGuards(JwtAuthGuard, TenantGuard)
 export class PostsController {
-    constructor(private readonly postsService: PostsService) { }
+    constructor(
+        @Inject(PostsService)
+        private readonly postsService: PostsService
+    ) { }
 
     /**
      * Create a new post

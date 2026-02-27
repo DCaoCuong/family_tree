@@ -3,7 +3,7 @@
  * Business logic for family member CRUD and relationships
  */
 
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Inject } from '@nestjs/common';
 import { eq, and, like, sql, or } from 'drizzle-orm';
 import { DatabaseService } from '../database/database.service';
 import { familyMembers, branches } from '@repo/database/schema';
@@ -11,7 +11,10 @@ import { CreateFamilyMemberDto, UpdateFamilyMemberDto, QueryFamilyMemberDto } fr
 
 @Injectable()
 export class FamilyTreeService {
-    constructor(private readonly db: DatabaseService) { }
+    constructor(
+        @Inject(DatabaseService)
+        private readonly db: DatabaseService
+    ) { }
 
     /**
      * Create a new family member
@@ -284,45 +287,96 @@ export class FamilyTreeService {
     }
 
     /**
-     * Get family tree structure (paginated by generation)
+     * Get family tree structure (hierarchical)
      */
     async getTree(tenantId: string, rootId?: string, maxGenerations = 5) {
-        let rootPath = '/';
+        let rootPathCondition = sql`1=1`;
+        let rootNode: any = null;
 
         if (rootId) {
             const root = await this.findOne(tenantId, rootId);
-            rootPath = `${root.path}${root.id}/`;
+            const rootPath = `${root.path}${root.id}/`;
+            rootPathCondition = or(
+                eq(familyMembers.id, rootId),
+                like(familyMembers.path, `${rootPath}%`)
+            )!;
+            rootNode = root;
         }
 
-        // Get all members under this path, limited by generations
-        const members = await this.db.db
-            .select()
-            .from(familyMembers)
-            .where(and(
-                eq(familyMembers.tenantId, tenantId),
-                rootId
-                    ? or(
-                        eq(familyMembers.id, rootId),
-                        like(familyMembers.path, `${rootPath}%`)
-                    )
-                    : sql`1=1`
-            ))
-            .orderBy(familyMembers.generation, familyMembers.fullName)
-            .limit(500); // Safety limit
+        try {
+            console.log('DEBUG: getTree for tenantId:', tenantId);
+            const members = await this.db.db
+                .select()
+                .from(familyMembers)
+                .where(and(
+                    eq(familyMembers.tenantId, tenantId),
+                    rootPathCondition
+                ))
+                .orderBy(familyMembers.generation, familyMembers.fullName)
+                .limit(1000);
 
-        // Group by generation for tree structure
-        const tree = members.reduce((acc, member) => {
-            const gen = member.generation;
-            if (!acc[gen]) {
-                acc[gen] = [];
+            if (members.length === 0) {
+                return {
+                    root: null,
+                    totalMembers: 0,
+                    maxGeneration: 0,
+                };
             }
-            acc[gen].push(member);
-            return acc;
-        }, {} as Record<number, typeof members>);
 
-        return {
-            generations: tree,
-            totalMembers: members.length,
-        };
+            // Build a map of members by ID
+            const memberMap = new Map<string, any>();
+            let minGen = Infinity;
+            let maxGen = -Infinity;
+
+            members.forEach(member => {
+                memberMap.set(member.id, { ...member, children: [], spouses: [] });
+                if (member.generation < minGen) minGen = member.generation;
+                if (member.generation > maxGen) maxGen = member.generation;
+            });
+
+            // Find root if not provided
+            if (!rootNode) {
+                // Pick first member with minimum generation as root
+                rootNode = members.find(m => m.generation === minGen);
+            }
+
+            if (!rootNode) {
+                return { root: null, totalMembers: 0, maxGeneration: 0 };
+            }
+
+            // Link children to parents and handle spouses
+            const root = memberMap.get(rootNode.id);
+
+            members.forEach(member => {
+                const node = memberMap.get(member.id);
+
+                // Link to father/mother
+                if (member.fatherId && memberMap.has(member.fatherId)) {
+                    memberMap.get(member.fatherId).children.push(node);
+                } else if (member.motherId && memberMap.has(member.motherId)) {
+                    memberMap.get(member.motherId).children.push(node);
+                }
+
+                // Link to spouse
+                if (member.spouseId && memberMap.has(member.spouseId)) {
+                    const spouse = memberMap.get(member.spouseId);
+                    // Avoid duplicate spouses and circularity by creating a shallow copy for the spouse link
+                    if (!node.spouses.find((s: any) => s.id === spouse.id)) {
+                        // We use a shallow copy of the spouse to avoid circularity
+                        const { children: _c, spouses: _s, ...spouseData } = spouse;
+                        node.spouses.push(spouseData);
+                    }
+                }
+            });
+
+            return {
+                root,
+                totalMembers: members.length,
+                maxGeneration: maxGen,
+            };
+        } catch (error) {
+            console.error('ERROR in getTree:', error);
+            throw error;
+        }
     }
 }

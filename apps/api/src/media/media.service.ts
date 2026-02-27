@@ -3,7 +3,7 @@
  * Business logic for media and albums CRUD
  */
 
-import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
+import { Injectable, NotFoundException, ForbiddenException, Inject } from '@nestjs/common';
 import { eq, and, sql, desc } from 'drizzle-orm';
 import { DatabaseService } from '../database/database.service';
 import { media, albums } from '@repo/database/schema';
@@ -11,7 +11,10 @@ import { CreateMediaDto, UpdateMediaDto, CreateAlbumDto, UpdateAlbumDto } from '
 
 @Injectable()
 export class MediaService {
-    constructor(private readonly db: DatabaseService) { }
+    constructor(
+        @Inject(DatabaseService)
+        private readonly db: DatabaseService
+    ) { }
 
     // ==================== MEDIA ====================
 

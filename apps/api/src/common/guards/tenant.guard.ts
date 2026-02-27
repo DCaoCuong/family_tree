@@ -9,14 +9,18 @@ import {
     ExecutionContext,
     ForbiddenException,
     NotFoundException,
+    Inject,
 } from '@nestjs/common';
-import { eq } from 'drizzle-orm';
+import { eq, and } from 'drizzle-orm';
 import { DatabaseService } from '../../database/database.service';
 import { tenants, tenantUsers } from '@repo/database/schema';
 
 @Injectable()
 export class TenantGuard implements CanActivate {
-    constructor(private readonly databaseService: DatabaseService) { }
+    constructor(
+        @Inject(DatabaseService)
+        private readonly databaseService: DatabaseService
+    ) { }
 
     async canActivate(context: ExecutionContext): Promise<boolean> {
         const request = context.switchToHttp().getRequest();
@@ -31,7 +35,7 @@ export class TenantGuard implements CanActivate {
             throw new ForbiddenException('Tenant context required');
         }
 
-        // Find tenant
+        console.log('DEBUG: TenantGuard slug:', tenantSlug);
         const tenantResult = await this.databaseService.db
             .select()
             .from(tenants)
@@ -39,6 +43,7 @@ export class TenantGuard implements CanActivate {
             .limit(1);
 
         const tenant = tenantResult[0];
+        console.log('DEBUG: TenantGuard found tenant:', tenant?.id);
 
         if (!tenant) {
             throw new NotFoundException('Tenant not found');
@@ -49,12 +54,15 @@ export class TenantGuard implements CanActivate {
             const membershipResult = await this.databaseService.db
                 .select()
                 .from(tenantUsers)
-                .where(eq(tenantUsers.tenantId, tenant.id))
+                .where(
+                    and(
+                        eq(tenantUsers.tenantId, tenant.id),
+                        eq(tenantUsers.userId, user.sub)
+                    )
+                )
                 .limit(1);
 
-            const membership = membershipResult.find(
-                (m: typeof membershipResult[number]) => m.userId === user.sub
-            );
+            const membership = membershipResult[0];
 
             if (!membership) {
                 throw new ForbiddenException('User not a member of this tenant');

@@ -14,6 +14,7 @@ import {
     Query,
     UseGuards,
     Request,
+    Inject,
 } from '@nestjs/common';
 import { BranchesService } from './branches.service';
 import { CreateBranchDto, UpdateBranchDto } from './dto';
@@ -24,7 +25,10 @@ import { Roles } from '../common/decorators/roles.decorator';
 @Controller(':tenantSlug/branches')
 @UseGuards(JwtAuthGuard, TenantGuard)
 export class BranchesController {
-    constructor(private readonly branchesService: BranchesService) { }
+    constructor(
+        @Inject(BranchesService)
+        private readonly branchesService: BranchesService
+    ) { }
 
     /**
      * Create a new branch

@@ -83,7 +83,33 @@ const quickActions: QuickAction[] = [
 ];
 
 export default function DashboardPage() {
-    const { user } = useAuthStore();
+    const { user, token } = useAuthStore();
+
+    // If not logged in, show the landing page content
+    if (!token) {
+        return (
+            <main className="flex min-h-screen flex-col items-center justify-center p-24 bg-background text-foreground transition-colors">
+                <h1 className="text-4xl font-bold mb-4">🏠 Gia Phả</h1>
+                <p className="text-xl text-gray-600 mb-8 text-center">
+                    Nền tảng Quản lý Gia phả Việt Nam
+                </p>
+                <div className="flex gap-4">
+                    <Link
+                        href="/login"
+                        className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium"
+                    >
+                        Đăng nhập
+                    </Link>
+                    <Link
+                        href="/register"
+                        className="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition text-slate-700 font-medium"
+                    >
+                        Đăng ký
+                    </Link>
+                </div>
+            </main>
+        );
+    }
 
     const greeting = (() => {
         const hour = new Date().getHours();
@@ -99,12 +125,12 @@ export default function DashboardPage() {
     return (
         <div className="space-y-8">
             {/* Welcome Banner */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600/20 via-purple-600/10 to-slate-900 border border-white/5 p-6 lg:p-8">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600/10 via-purple-600/5 to-card border border-border-subtle p-6 lg:p-8">
                 <div className="relative z-10">
-                    <h1 className="text-2xl lg:text-3xl font-bold text-white mb-2">
+                    <h1 className="text-2xl lg:text-3xl font-bold text-foreground mb-2">
                         {greeting}, {displayName}! 👋
                     </h1>
-                    <p className="text-gray-400 max-w-lg">
+                    <p className="text-muted-foreground max-w-lg">
                         Quản lý gia phả và lưu giữ truyền thống gia đình của bạn.
                     </p>
                 </div>
@@ -120,15 +146,15 @@ export default function DashboardPage() {
                         <Link
                             key={stat.label}
                             href={stat.href}
-                            className="group bg-slate-900/50 border border-white/5 rounded-xl p-5 hover:border-white/10 transition-all duration-200"
+                            className="group bg-card border border-border-subtle rounded-xl p-5 hover:border-blue-500/20 transition-all duration-200 shadow-sm hover:shadow-md"
                         >
                             <div className="flex items-center justify-between mb-3">
                                 <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${stat.color} flex items-center justify-center`}>
                                     <Icon className="h-5 w-5 text-white" />
                                 </div>
-                                <TrendingUp className="h-4 w-4 text-gray-600 group-hover:text-gray-400 transition-colors" />
+                                <TrendingUp className="h-4 w-4 text-gray-300 group-hover:text-blue-500 transition-colors" />
                             </div>
-                            <p className="text-2xl font-bold text-white">{stat.value}</p>
+                            <p className="text-2xl font-bold text-foreground">{stat.value}</p>
                             <p className="text-sm text-gray-500">{stat.label}</p>
                         </Link>
                     );
@@ -137,7 +163,7 @@ export default function DashboardPage() {
 
             {/* Quick Actions */}
             <div>
-                <h2 className="text-lg font-semibold text-white mb-4">Truy cập nhanh</h2>
+                <h2 className="text-lg font-semibold text-foreground mb-4">Truy cập nhanh</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {quickActions.map((action) => {
                         const Icon = action.icon;
@@ -145,11 +171,11 @@ export default function DashboardPage() {
                             <Link
                                 key={action.label}
                                 href={action.href}
-                                className={`flex items-center gap-4 p-4 rounded-xl border ${action.color} hover:scale-[1.02] transition-all duration-200`}
+                                className={`flex items-center gap-4 p-4 rounded-xl border bg-card ${action.color} hover:scale-[1.02] transition-all duration-200 shadow-sm`}
                             >
                                 <Icon className="h-8 w-8 flex-shrink-0" />
                                 <div>
-                                    <p className="font-medium text-white">{action.label}</p>
+                                    <p className="font-medium text-foreground">{action.label}</p>
                                     <p className="text-xs text-gray-500">{action.description}</p>
                                 </div>
                             </Link>

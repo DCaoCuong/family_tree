@@ -3,7 +3,7 @@
  * Handles user data operations with Drizzle
  */
 
-import { Injectable } from '@nestjs/common';
+import { Injectable, Inject, forwardRef } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
 import { DatabaseService } from '../database/database.service';
 import { users } from '@repo/database/schema';
@@ -16,12 +16,20 @@ interface CreateUserData {
 
 @Injectable()
 export class UsersService {
-    constructor(private readonly databaseService: DatabaseService) { }
+    constructor(
+        @Inject(forwardRef(() => DatabaseService))
+        private readonly databaseService: DatabaseService
+    ) { }
 
     /**
      * Find user by email
      */
     async findByEmail(email: string) {
+        if (!this.databaseService?.db) {
+            console.error('ERROR: DatabaseService or db is undefined in UsersService');
+            throw new Error('Database connection is not ready');
+        }
+
         const result = await this.databaseService.db
             .select()
             .from(users)

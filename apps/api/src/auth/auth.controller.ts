@@ -3,16 +3,18 @@
  * API endpoints for authentication
  */
 
-import { Controller, Post, Body, Get, UseGuards, Request } from '@nestjs/common';
+import { Controller, Post, Body, Get, UseGuards, Request, Inject, forwardRef } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
-import { LoginDto } from './dto/login.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { LocalAuthGuard } from './guards/local-auth.guard';
 
 @Controller('auth')
 export class AuthController {
-    constructor(private readonly authService: AuthService) { }
+    constructor(
+        @Inject(forwardRef(() => AuthService))
+        private readonly authService: AuthService
+    ) { }
 
     /**
      * POST /api/auth/register
@@ -29,8 +31,8 @@ export class AuthController {
      */
     @UseGuards(LocalAuthGuard)
     @Post('login')
-    async login(@Body() dto: LoginDto, @Request() req: any) {
-        return this.authService.login(dto);
+    async login(@Request() req: any) {
+        return this.authService.login(req.user);
     }
 
     /**

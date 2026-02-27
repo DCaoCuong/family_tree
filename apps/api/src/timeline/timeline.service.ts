@@ -3,7 +3,7 @@
  * Business logic for timeline events CRUD and filtering
  */
 
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Inject } from '@nestjs/common';
 import { eq, and, sql, gte, lte, like, desc, asc } from 'drizzle-orm';
 import { DatabaseService } from '../database/database.service';
 import { timelineEvents, familyMembers } from '@repo/database/schema';
@@ -11,7 +11,10 @@ import { CreateTimelineEventDto, UpdateTimelineEventDto, QueryTimelineEventDto }
 
 @Injectable()
 export class TimelineService {
-    constructor(private readonly db: DatabaseService) { }
+    constructor(
+        @Inject(DatabaseService)
+        private readonly db: DatabaseService
+    ) { }
 
     /**
      * Create a new timeline event

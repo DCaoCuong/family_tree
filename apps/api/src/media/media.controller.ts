@@ -14,6 +14,7 @@ import {
     Query,
     UseGuards,
     Request,
+    Inject,
 } from '@nestjs/common';
 import { MediaService } from './media.service';
 import { CreateMediaDto, UpdateMediaDto } from './dto';
@@ -24,7 +25,10 @@ import { Roles } from '../common/decorators/roles.decorator';
 @Controller(':tenantSlug/media')
 @UseGuards(JwtAuthGuard, TenantGuard)
 export class MediaController {
-    constructor(private readonly mediaService: MediaService) { }
+    constructor(
+        @Inject(MediaService)
+        private readonly mediaService: MediaService
+    ) { }
 
     /**
      * Create a new media item

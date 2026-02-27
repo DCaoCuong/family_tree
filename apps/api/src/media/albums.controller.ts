@@ -13,6 +13,7 @@ import {
     Param,
     UseGuards,
     Request,
+    Inject,
 } from '@nestjs/common';
 import { MediaService } from './media.service';
 import { CreateAlbumDto, UpdateAlbumDto } from './dto';
@@ -23,7 +24,10 @@ import { Roles } from '../common/decorators/roles.decorator';
 @Controller(':tenantSlug/albums')
 @UseGuards(JwtAuthGuard, TenantGuard)
 export class AlbumsController {
-    constructor(private readonly mediaService: MediaService) { }
+    constructor(
+        @Inject(MediaService)
+        private readonly mediaService: MediaService
+    ) { }
 
     /**
      * Create a new album

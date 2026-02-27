@@ -88,7 +88,7 @@ export function PostForm({
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Nhập tiêu đề bài viết"
                     disabled={isLoading}
-                    className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:text-gray-500 ${errors.title ? 'border-red-500' : 'border-gray-300'
+                    className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 disabled:bg-gray-100 disabled:text-gray-500 ${errors.title ? 'border-red-500' : 'border-gray-300'
                         }`}
                 />
                 {errors.title && <p className="mt-1 text-sm text-red-600">{errors.title}</p>}
@@ -120,7 +120,7 @@ export function PostForm({
                     placeholder="Nhập tóm tắt ngắn gọn về bài viết..."
                     rows={3}
                     disabled={isLoading}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:text-gray-500 resize-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 disabled:bg-gray-100 disabled:text-gray-500 resize-none"
                 />
             </div>
 
@@ -134,7 +134,7 @@ export function PostForm({
                     value={visibility}
                     onChange={(e) => setVisibility(e.target.value as Visibility)}
                     disabled={isLoading}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:text-gray-500"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 disabled:bg-gray-100 disabled:text-gray-500"
                 >
                     <option value="PUBLIC">Công khai - Mọi người có thể xem</option>
                     <option value="FAMILY">Gia đình - Chỉ thành viên gia đình</option>
